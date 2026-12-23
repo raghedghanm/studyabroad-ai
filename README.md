@@ -4,7 +4,7 @@ A multilingual **RAG (Retrieval-Augmented Generation)** assistant that answers q
 studying abroad (Campus France, MEXT scholarship, visas, documents, deadlines) using **official
 documents only**, and **cites its sources**. Works in **French, English and Arabic**.
 
-> Status: 🚧 Week 1 — RAG core (ingestion + retrieval + answer in the terminal)
+> Status: 🚧 Week 2 — web API (FastAPI) + chat interface + language detection
 
 ## How it works
 
@@ -47,7 +47,11 @@ python -m src.ingest --reset
 python -m src.ask --no-llm "Quelle est la date limite Campus France pour un master ?"
 python -m src.ask "What is the age limit for the MEXT research student scholarship?"
 
-# 7. Run tests
+# 7. Start the web app
+uvicorn src.api:app --reload
+# open http://127.0.0.1:8000  (chat)  and  http://127.0.0.1:8000/docs  (API docs)
+
+# 8. Run tests
 python -m pytest -q
 ```
 
@@ -62,8 +66,13 @@ studyabroad-ai/
 │   ├── chunking.py    # text cleaning + overlapping chunks
 │   ├── ingest.py      # documents -> chunks -> embeddings -> ChromaDB
 │   ├── retrieve.py    # question -> top-k chunks
+│   ├── lang.py        # language detection (FR / EN / AR)
+│   ├── rag.py         # full pipeline: retrieve + generate + timing
 │   ├── llm.py         # prompt + LLM call (Ollama / OpenAI-compatible)
+│   ├── api.py         # FastAPI web API (/ask, /health)
 │   └── ask.py         # command-line interface
+├── static/index.html  # chat interface
+├── notes/             # experiments and observations
 └── tests/             # pytest tests
 ```
 

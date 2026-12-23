@@ -5,8 +5,7 @@ Run:  python -m src.ask "Quelle est la date limite Campus France pour un master 
 """
 import argparse
 
-from src.llm import generate
-from src.retrieve import retrieve
+from src.rag import answer
 
 
 def main() -> None:
@@ -16,16 +15,19 @@ def main() -> None:
     parser.add_argument("--no-llm", action="store_true", help="only show retrieved passages")
     args = parser.parse_args()
 
-    hits = retrieve(args.question, args.k)
+    res = answer(args.question, args.k, use_llm=not args.no_llm)
 
+    print(f"\nLanguage detected: {res['language']}")
     print("\n=== Retrieved passages ===")
-    for i, h in enumerate(hits, 1):
+    for i, h in enumerate(res["sources"], 1):
         preview = h["text"][:200].replace("\n", " ")
         print(f"{i}. [{h['source']}, p.{h['page']}] score={h['score']}\n   {preview}...")
 
-    if not args.no_llm:
+    if res["answer"]:
         print("\n=== Answer ===")
-        print(generate(args.question, hits))
+        print(res["answer"])
+    print(f"\n(retrieval {res['timing_ms']['retrieval']} ms, "
+          f"generation {res['timing_ms']['generation']} ms)")
 
 
 if __name__ == "__main__":
