@@ -1,4 +1,4 @@
-# Day 1 – Build the RAG core 🛠️
+# Week 1 – Build the RAG core 🛠️
 
 **Goal by Sunday:** type a question in the terminal and get an answer built from official
 documents, with sources.
