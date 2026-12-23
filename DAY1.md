@@ -1,7 +1,7 @@
-# Week 1 – Build the RAG core 🛠️
+# Day 1 – Build the RAG core 🛠️
 
 **Goal by Sunday:** type a question in the terminal and get an answer built from official
-documents, with sources. About 2–3 hours a day.
+documents, with sources.
 
 ---
 
