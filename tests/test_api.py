@@ -47,3 +47,12 @@ def test_question_too_short_is_rejected():
 def test_home_page_served():
     r = client.get("/")
     assert r.status_code == 200 and "StudyAbroad AI" in r.text
+
+
+def test_chosen_language_overrides_detection():
+    r = client.post("/ask", json={"question": "frais de dossier", "lang": "fr"})
+    assert r.json()["language"] == "fr" and r.json()["answer"].startswith("[fr]")
+
+
+def test_unsupported_language_is_rejected():
+    assert client.post("/ask", json={"question": "Age limit?", "lang": "xx"}).status_code == 422

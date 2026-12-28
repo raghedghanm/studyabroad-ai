@@ -13,11 +13,13 @@ def main() -> None:
     parser.add_argument("question")
     parser.add_argument("-k", type=int, default=4, help="number of passages to retrieve")
     parser.add_argument("--no-llm", action="store_true", help="only show retrieved passages")
+    parser.add_argument("--lang", choices=["fr", "en", "ar"],
+                        help="answer language (default: the question's language)")
     args = parser.parse_args()
 
-    res = answer(args.question, args.k, use_llm=not args.no_llm)
+    res = answer(args.question, args.k, use_llm=not args.no_llm, lang=args.lang)
 
-    print(f"\nLanguage detected: {res['language']}")
+    print(f"\nLanguage: {res['language']}")
     print("\n=== Retrieved passages ===")
     for i, h in enumerate(res["sources"], 1):
         preview = h["text"][:200].replace("\n", " ")

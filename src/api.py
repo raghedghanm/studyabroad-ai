@@ -4,6 +4,7 @@ Run:  uvicorn src.api:app --reload
 Then open http://127.0.0.1:8000  (chat)  or  http://127.0.0.1:8000/docs  (API docs)
 """
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -22,6 +23,8 @@ class AskRequest(BaseModel):
                           examples=["What is the age limit for the MEXT scholarship?"])
     k: int = Field(config.TOP_K, ge=1, le=10)
     use_llm: bool = True
+    lang: Literal["fr", "en", "ar"] | None = Field(
+        None, description="Answer language. Leave empty to use the question's language.")
 
 
 class Source(BaseModel):
@@ -47,7 +50,7 @@ def health() -> dict:
 @app.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest) -> dict:
     try:
-        return rag.answer(req.question, req.k, req.use_llm)
+        return rag.answer(req.question, req.k, req.use_llm, req.lang)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:  # LLM not running, database missing, etc.

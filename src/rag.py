@@ -15,13 +15,18 @@ def _generate(question: str, hits: list[dict], lang: str) -> str:
     return generate(question, hits, lang)
 
 
-def answer(question: str, k: int = config.TOP_K, use_llm: bool = True) -> dict:
-    """Retrieve passages, optionally generate an answer, and time each step."""
+def answer(question: str, k: int = config.TOP_K, use_llm: bool = True,
+           lang: str | None = None) -> dict:
+    """Retrieve passages, optionally generate an answer, and time each step.
+
+    `lang` ('fr', 'en' or 'ar') sets the answer language. If None, the question's
+    language is detected and used.
+    """
     question = question.strip()
     if not question:
         raise ValueError("Question is empty")
 
-    lang = detect_language(question)
+    lang = lang or detect_language(question)
 
     t0 = time.perf_counter()
     hits = _retrieve(question, k)

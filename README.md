@@ -6,6 +6,17 @@ documents only**, and **cites its sources**. Works in **French, English and Arab
 
 > Status: 🚧 Week 2 — web API (FastAPI) + chat interface + language detection
 
+## Demo
+
+**AI answer with sources (English)**
+![AI answer in English](docs/week2_ai_answer.png)
+
+**Arabic question, right-to-left interface**
+![AI answer in Arabic](docs/week2_arabic.png)
+
+**Search only, without the LLM (passages + similarity scores)**
+![Passages only](docs/week2_passages.png)
+
 ## How it works
 
 ```

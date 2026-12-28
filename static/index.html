@@ -5,113 +5,439 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StudyAbroad AI</title>
 <style>
-  :root { --bg:#f5f7fb; --card:#fff; --main:#1f4e79; --acc:#2e86c1; --muted:#667; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, "Segoe UI", Arial, sans-serif; background:var(--bg); color:#222; }
-  header { background:var(--main); color:#fff; padding:16px 24px; }
-  header h1 { margin:0; font-size:20px; }
-  header p { margin:4px 0 0; opacity:.85; font-size:13px; }
-  main { max-width:820px; margin:0 auto; padding:16px; display:flex; flex-direction:column; height:calc(100vh - 72px); }
-  #chat { flex:1; overflow-y:auto; padding:8px 0; }
-  .msg { max-width:85%; margin:8px 0; padding:12px 14px; border-radius:12px; line-height:1.5; white-space:pre-wrap; }
-  .user { background:var(--acc); color:#fff; margin-left:auto; border-bottom-right-radius:4px; }
-  .bot { background:var(--card); border:1px solid #e2e6ee; border-bottom-left-radius:4px; }
-  .meta { font-size:12px; color:var(--muted); margin-top:8px; }
-  details { margin-top:8px; font-size:13px; }
-  details li { margin:6px 0; color:#444; }
-  .src { font-weight:600; color:var(--main); }
-  form { display:flex; gap:8px; padding-top:8px; }
-  input[type=text] { flex:1; padding:12px; border:1px solid #cdd3df; border-radius:10px; font-size:15px; }
-  button { padding:12px 18px; border:0; border-radius:10px; background:var(--main); color:#fff; font-size:15px; cursor:pointer; }
-  button:disabled { opacity:.5; cursor:wait; }
-  .opts { font-size:13px; color:var(--muted); display:flex; gap:16px; align-items:center; padding-top:6px; }
-  .examples button { background:#e8eef7; color:var(--main); padding:6px 10px; font-size:13px; margin:4px 4px 0 0; }
+  :root {
+    --bg:#eef2f5; --card:#fff; --ink:#16293b; --muted:#566879; --line:#d3dce4;
+    --navy:#173f63; --on-navy:#fff; --red:#bd3a26; --soft:#e2ebf3; --stripe:#2b6ca3;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg:#0f1a24; --card:#182734; --ink:#e6edf3; --muted:#9fb0bf; --line:#2c3e4e;
+    --navy:#8fc1ea; --on-navy:#0f1a24; --red:#f08a76; --soft:#213546; --stripe:#4a8cc4;
+    color-scheme: dark;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; height:100vh; height:100dvh; display:flex; flex-direction:column;
+         font:16px/1.55 "Segoe UI", system-ui, Tahoma, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  button, textarea, input { font:inherit; color:inherit; }
+  button { cursor:pointer; }
+  :focus-visible { outline:3px solid var(--stripe); outline-offset:2px; }
+  .wrap { width:100%; max-width:860px; margin:0 auto; padding-inline:20px; }
+
+  /* Header with an airmail-envelope edge */
+  header { background:var(--card); }
+  header .wrap { display:flex; align-items:center; gap:8px; padding-block:12px; }
+  .brand { font-size:19px; font-weight:700; margin:0; margin-inline-end:auto; white-space:nowrap; }
+  .airmail { height:6px; background:repeating-linear-gradient(115deg,
+             var(--red) 0 18px, var(--card) 18px 30px, var(--stripe) 30px 48px, var(--card) 48px 60px); }
+  .tool { min-height:36px; border:1px solid var(--line); background:transparent; border-radius:8px; padding:4px 11px; font-size:14px; }
+  .tool:hover { background:var(--soft); }
+  .langs { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .langs button { min-height:34px; border:0; background:transparent; padding:4px 10px; font-size:14px; }
+  .langs button:focus-visible { outline-offset:-3px; }
+  .langs button[aria-pressed="true"] { background:var(--navy); color:var(--on-navy); }
+
+  /* Conversation */
+  #scroll { flex:1; overflow-y:auto; }
+  #chat { padding-block:28px; }
+  .welcome h2 { font-size:clamp(27px, 5vw, 40px); line-height:1.15; margin:3vh 0 12px; max-width:17em; text-wrap:balance; }
+  .welcome > p { color:var(--muted); margin:0 0 28px; max-width:58ch; }
+  .places { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .place { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .place h3 { margin:0 0 10px; font-size:18px; }
+  .place button { display:block; width:100%; text-align:start; border:0; border-top:1px solid var(--line);
+                  background:transparent; padding:12px 0; color:var(--navy); }
+  .place button:hover { text-decoration:underline; }
+
+  .msg { margin-bottom:20px; overflow-wrap:anywhere; }
+  .user { width:fit-content; max-width:80%; margin-inline-start:auto; background:var(--navy); color:var(--on-navy);
+          padding:10px 16px; border-radius:14px; border-end-end-radius:3px; }
+  .bot { background:var(--card); border:1px solid var(--line); border-radius:14px; border-end-start-radius:3px; padding:18px 20px; }
+  .answer p { margin:0 0 10px; } .answer ul, .answer ol { margin:0 0 10px; padding-inline-start:24px; }
+  .cite { display:inline-block; border:0; background:var(--soft); color:var(--navy); border-radius:6px;
+          padding:1px 8px; font-size:13px; margin-inline:2px; }
+  .cite:hover { text-decoration:underline; }
+  .cite.unknown { background:transparent; border:1px dashed var(--red); color:var(--red); }
+  .sources { margin-top:16px; border-top:1px solid var(--line); padding-top:12px; }
+  .sources h4 { margin:0 0 8px; font-size:14px; color:var(--muted); font-weight:600; }
+  .nocite { margin:0 0 10px; font-size:14px; color:var(--red); }
+  .source { border:1px solid var(--line); border-radius:9px; margin-bottom:8px; }
+  .source summary { padding:9px 12px; cursor:pointer; font-size:14px; font-weight:600; }
+  .source summary span { color:var(--muted); font-weight:400; }
+  .source blockquote { margin:0; padding:4px 14px 14px; font-size:14px; white-space:pre-wrap; }
+  .source .file { padding:0 14px 6px; font-size:12px; color:var(--muted); }
+  .source.hit { border-color:var(--red); }
+  .foot { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px; font-size:13px; color:var(--muted); }
+  .foot span { margin-inline-end:auto; }
+  .error { border-color:var(--red); }
+  .error p { margin:0 0 12px; }
+  .error details { font-size:13px; color:var(--muted); margin-bottom:12px; }
+
+  .plane { height:3px; margin-top:12px; border-radius:2px; background:var(--soft); overflow:hidden; }
+  .plane i { display:block; height:100%; width:30%; background:var(--red); border-radius:2px; animation:fly 1.6s ease-in-out infinite alternate; }
+  @keyframes fly { from { margin-inline-start:0; } to { margin-inline-start:70%; } }
+
+  /* Composer */
+  footer { background:var(--card); border-top:1px solid var(--line); padding-block:14px 10px; }
+  form { display:flex; gap:10px; align-items:flex-end; }
+  textarea { flex:1; min-width:0; resize:none; height:50px; max-height:140px; padding:11px 14px;
+             border:1px solid var(--muted); border-radius:10px; background:var(--bg); }
+  textarea::placeholder { color:var(--muted); opacity:1; }
+  textarea:placeholder-shown { direction:inherit; }
+  #send { height:50px; border:0; border-radius:10px; padding:0 22px; background:var(--navy); color:var(--on-navy); font-weight:600; }
+  #send:disabled { opacity:.5; cursor:wait; }
+  .opts { display:flex; flex-wrap:wrap; gap:4px 20px; align-items:center; margin-top:8px; font-size:13px; color:var(--muted); }
+  .opts label { display:flex; align-items:center; gap:6px; }
+  .opts input[type=number] { width:52px; border:1px solid var(--line); border-radius:6px; background:var(--bg); padding:1px 6px; }
+
+  @media (max-width:620px) {
+    .wrap { padding-inline:14px; }
+    header .wrap { flex-wrap:wrap; }
+    .brand { width:100%; }
+    .langs { margin-inline-end:auto; }
+    .places { grid-template-columns:1fr; }
+    .user { max-width:90%; }
+    #send { padding:0 16px; }
+  }
+  @media (prefers-reduced-motion:reduce) { .plane i { animation:none; width:100%; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>🎓 StudyAbroad AI</h1>
-  <p>Ask about Campus France, MEXT, visas… Answers come from official documents, with sources. (FR / EN / AR)</p>
+  <div class="wrap">
+    <h1 class="brand">StudyAbroad AI</h1>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="ar" lang="ar" aria-label="العربية">ع</button>
+    </div>
+    <button type="button" class="tool" id="theme"></button>
+    <button type="button" class="tool" id="new" data-t="newChat"></button>
+  </div>
+  <div class="airmail"></div>
 </header>
-<main>
-  <div id="chat">
-    <div class="msg bot">Hello! Ask me a question about studying abroad, in French, English or Arabic.
-      <div class="examples">
-        <button type="button">What is the age limit for the MEXT scholarship?</button>
-        <button type="button">Quels documents faut-il pour Campus France ?</button>
-        <button type="button">ما هي شروط منحة الحكومة اليابانية؟</button>
-      </div>
+
+<div id="scroll"><main id="chat" class="wrap" aria-live="polite"></main></div>
+
+<footer>
+  <div class="wrap">
+    <form id="form">
+      <textarea id="q" rows="1" maxlength="500" dir="auto"></textarea>
+      <button id="send" type="submit" data-t="send"></button>
+    </form>
+    <div class="opts">
+      <label><input id="llm" type="checkbox" checked> <span data-t="useAi"></span></label>
+      <label><span data-t="passages"></span> <input id="k" type="number" min="1" max="10" value="4"></label>
+      <span data-t="disclaimer"></span>
     </div>
   </div>
-  <form id="form">
-    <input id="q" type="text" placeholder="Type your question…" autocomplete="off" required minlength="3">
-    <button id="send" type="submit">Send</button>
-  </form>
-  <div class="opts">
-    <label><input id="llm" type="checkbox" checked> AI answer (uncheck = passages only)</label>
-    <label>Passages: <input id="k" type="number" min="1" max="10" value="4" style="width:50px"></label>
-  </div>
-</main>
+</footer>
+
 <script>
-const chat = document.getElementById("chat");
-const form = document.getElementById("form");
-const input = document.getElementById("q");
-const send = document.getElementById("send");
+// ---------- Interface text ----------
+const TEXT = {
+  en: {
+    title: "Where do you want to study?",
+    intro: "Ask in any of the three languages. Answers come in the language selected above, written from official documents you can open and check.",
+    france: "France", japan: "Japan",
+    franceQ: ["What documents do I need for Campus France?", "How do I prepare for the Campus France interview?"],
+    japanQ: ["What is the age limit for the MEXT scholarship?", "Who can apply for the MEXT research student scholarship?"],
+    placeholder: "Type your question…", send: "Send", newChat: "New chat", dark: "Dark", light: "Light",
+    useAi: "Write an AI answer", passages: "Passages to search:", disclaimer: "Always check dates on the official website.",
+    working: "Reading the documents…", searching: "Searching the documents…", sources: "Passages found", page: "page", score: "similarity",
+    noCite: "The AI did not say which passage it used. Check the passages below.", noAi: "Here are the closest passages.", copy: "Copy answer", copied: "Copied", copyFail: "Copy failed", retry: "Try again",
+    details: "Technical details", unknown: "This source was not in the passages found",
+    errLlm: "The answer could not be written. Check that Ollama is running, then try again.",
+    errNet: "The app is not responding. Check that the server is running, then try again.",
+    errAny: "Something went wrong. Try again."
+  },
+  fr: {
+    title: "Où voulez-vous étudier ?",
+    intro: "Posez votre question en français, anglais ou arabe. La réponse sera dans la langue choisie en haut, rédigée à partir de documents officiels que vous pouvez consulter.",
+    france: "France", japan: "Japon",
+    franceQ: ["Quels documents faut-il pour Campus France ?", "Comment préparer l'entretien Campus France ?"],
+    japanQ: ["Quelle est la limite d'âge pour la bourse MEXT ?", "Quelles sont les conditions de la bourse du gouvernement japonais MEXT ?"],
+    placeholder: "Écrivez votre question…", send: "Envoyer", newChat: "Nouveau chat", dark: "Sombre", light: "Clair",
+    useAi: "Rédiger une réponse par IA", passages: "Passages à chercher :", disclaimer: "Vérifiez toujours les dates sur le site officiel.",
+    working: "Lecture des documents…", searching: "Recherche dans les documents…", sources: "Passages trouvés", page: "page", score: "similarité",
+    noCite: "L'IA n'a pas indiqué le passage utilisé. Vérifiez les passages ci-dessous.", noAi: "Voici les passages les plus proches.", copy: "Copier la réponse", copied: "Copié", copyFail: "Échec de la copie", retry: "Réessayer",
+    details: "Détails techniques", unknown: "Cette source ne figure pas dans les passages trouvés",
+    errLlm: "La réponse n'a pas pu être rédigée. Vérifiez qu'Ollama est lancé, puis réessayez.",
+    errNet: "L'application ne répond pas. Vérifiez que le serveur est lancé, puis réessayez.",
+    errAny: "Une erreur s'est produite. Réessayez."
+  },
+  ar: {
+    title: "أين تريد أن تدرس؟",
+    intro: "اطرح سؤالك بالفرنسية أو الإنجليزية أو العربية. تُكتب الإجابة باللغة المختارة في الأعلى، اعتمادًا على وثائق رسمية يمكنك الاطلاع عليها.",
+    france: "فرنسا", japan: "اليابان",
+    franceQ: ["ما هي الوثائق المطلوبة لكامبوس فرانس؟", "كيف أستعد لمقابلة كامبوس فرانس؟"],
+    japanQ: ["ما هو الحد الأقصى للسن في منحة MEXT؟", "ما هي شروط منحة الحكومة اليابانية؟"],
+    placeholder: "اكتب سؤالك…", send: "إرسال", newChat: "محادثة جديدة", dark: "داكن", light: "فاتح",
+    useAi: "كتابة إجابة بالذكاء الاصطناعي", passages: "عدد المقاطع:", disclaimer: "تحقق دائمًا من المواعيد على الموقع الرسمي.",
+    working: "جارٍ قراءة الوثائق…", searching: "جارٍ البحث في الوثائق…", sources: "المقاطع التي عُثر عليها", page: "صفحة", score: "التشابه",
+    noCite: "لم يحدد الذكاء الاصطناعي المقطع الذي استند إليه. راجع المقاطع أدناه.", noAi: "هذه أقرب المقاطع إلى سؤالك.", copy: "نسخ الإجابة", copied: "تم النسخ", copyFail: "تعذر النسخ", retry: "إعادة المحاولة",
+    details: "تفاصيل تقنية", unknown: "هذا المصدر غير موجود ضمن المقاطع التي عُثر عليها",
+    errLlm: "تعذرت كتابة الإجابة. تأكد من تشغيل Ollama ثم أعد المحاولة.",
+    errNet: "التطبيق لا يستجيب. تأكد من تشغيل الخادم ثم أعد المحاولة.",
+    errAny: "حدث خطأ. أعد المحاولة."
+  }
+};
 
-function escapeHtml(s) {
-  return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Readable names for known files. Any other file shows its own name, tidied up.
+const DOC_NAMES = [
+  [/^aizu_master/, "University of Aizu – Master's guide"],
+  [/^hosei_iist/, "Hosei University IIST – Guideline"],
+  [/^mext.*research/, "MEXT – Research student guidelines"],
+  [/^mext.*recommendation/, "MEXT – University recommendation"],
+  [/^campusfrance_dz_cal/, "Campus France Algérie – Calendrier"],
+  [/^campusfrance_eg_cal/, "Campus France Égypte – Calendrier"],
+  [/^campusfrance_tn_cal/, "Campus France Tunisie – Calendrier"],
+  [/^campusfrance_tn_entretien/, "Campus France Tunisie – Entretien"],
+  [/^campusfrance_tn_tutoriel_candidat/, "Campus France Tunisie – Tutoriel candidat"],
+  [/^campusfrance_tn_tutoriel_parcours/, "Campus France Tunisie – Tutoriel parcours"],
+  [/^france_dap/, "France – Notice DAP"]
+];
+const docName = f => (DOC_NAMES.find(([re]) => re.test(f)) || [])[1]
+  || f.replace(/\.\w+$/, "").replace(/_/g, " ");
+
+// ---------- Helpers ----------
+const $ = id => document.getElementById(id);
+const chat = $("chat"), scroller = $("scroll"), input = $("q"), send = $("send");
+const isArabic = s => /[\u0600-\u06FF]/.test(s);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage blocked: keep going */ } }
+};
+
+// All text is added with textContent, so documents and AI answers can never inject HTML.
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function button(cls, text, onClick) {
+  const b = el("button", cls, text);
+  b.type = "button";
+  b.addEventListener("click", onClick);
+  return b;
 }
 
-function addMsg(html, cls, rtl) {
-  const div = document.createElement("div");
-  div.className = "msg " + cls;
-  if (rtl) div.dir = "rtl";
-  div.innerHTML = html;
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
-  return div;
+// ---------- Language and theme ----------
+let lang = store.get("lang");
+if (!TEXT[lang]) lang = TEXT[navigator.language.slice(0, 2)] ? navigator.language.slice(0, 2) : "en";
+let theme = store.get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+const t = key => TEXT[lang][key];
+
+function applySettings() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.documentElement.dataset.theme = theme;
+  document.querySelectorAll("[data-t]").forEach(n => n.textContent = t(n.dataset.t));
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  input.placeholder = t("placeholder");
+  input.setAttribute("aria-label", t("placeholder"));
+  $("theme").textContent = theme === "dark" ? t("light") : t("dark");
+  if (chat.querySelector(".welcome")) showWelcome();
 }
+
+function showWelcome() {
+  const box = el("section", "welcome");
+  const places = el("div", "places");
+  for (const place of ["france", "japan"]) {
+    const card = el("div", "place");
+    card.append(el("h3", "", t(place)));
+    t(place + "Q").forEach(q => card.append(button("", q, () => ask(q))));
+    places.append(card);
+  }
+  box.append(el("h2", "", t("title")), el("p", "", t("intro")), places);
+  chat.replaceChildren(box);
+}
+
+// ---------- Answer rendering ----------
+// Adds text to a node, turning **bold** and [file.pdf, p.3] into elements.
+function addInline(node, text, onCite) {
+  const re = /\*\*(.+?)\*\*|\[([^\[\],]+),\s*p\.?\s*(\d+)[^\[\]]*\]/g;
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    node.append(text.slice(last, m.index));
+    if (m[1]) { const b = el("strong"); addInline(b, m[1], onCite); node.append(b); }
+    else node.append(onCite(m[2].trim(), Number(m[3])));
+    last = re.lastIndex;
+  }
+  node.append(text.slice(last));
+}
+
+function renderAnswer(text, onCite) {
+  const box = el("div", "answer");
+  let list = null;
+  for (const raw of text.split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;                       // keep the list open across blank lines
+    const item = line.match(/^(?:([-*•])|(\d+)[.)])\s+(.*)/);
+    if (item) {
+      const tag = item[1] ? "UL" : "OL";
+      if (!list || list.tagName !== tag) {
+        list = el(tag);
+        if (item[2]) list.start = Number(item[2]);
+        box.append(list);
+      }
+      const li = el("li"); addInline(li, item[3], onCite); list.append(li);
+    } else {
+      list = null;
+      const heading = line.match(/^#{1,6}\s+(.*)/);
+      const p = el("p"); addInline(heading ? p.appendChild(el("strong")) : p, heading ? heading[1] : line, onCite);
+      box.append(p);
+    }
+  }
+  return box;
+}
+
+function renderSource(s) {
+  const card = el("details", "source");
+  const head = el("summary");
+  const name = el("bdi", "", docName(s.source));
+  head.append(name, " ", el("span", "", `· ${t("page")} ${s.page} · ${t("score")} ${s.score.toFixed(2)}`));
+  const file = el("div", "file", s.source); file.dir = "ltr";
+  const quote = el("blockquote", "", s.text); quote.dir = "auto";
+  card.append(head, file, quote);
+  return card;
+}
+
+function renderReply(box, data) {
+  const cards = data.sources.map(renderSource);
+  const cite = (file, page) => {
+    const i = data.sources.findIndex(s => s.source === file && s.page === page);
+    const label = `${docName(file)}, p.${page}`;
+    if (i < 0) {                               // the AI cited something it was not given
+      const bad = el("span", "cite unknown", "⚠ " + label);
+      bad.title = t("unknown");
+      return bad;
+    }
+    return button("cite", label, () => {
+      cards.forEach(c => c.classList.remove("hit"));
+      cards[i].open = true;
+      cards[i].classList.add("hit");
+      cards[i].scrollIntoView({ block: "center" });
+    });
+  };
+
+  const body = data.answer ? renderAnswer(data.answer, cite) : el("p", "", t("noAi"));
+  body.dir = data.answer ? (isArabic(data.answer) ? "rtl" : "ltr") : "auto";
+  const list = el("div", "sources");
+  if (data.answer && !body.querySelector(".cite")) list.append(el("p", "nocite", t("noCite")));
+  list.append(el("h4", "", `${t("sources")} (${cards.length})`), ...cards);
+
+  const foot = el("div", "foot");
+  const secs = (data.timing_ms.retrieval + data.timing_ms.generation) / 1000;
+  foot.append(el("span", "", `${secs.toFixed(1)} s`));
+  if (data.answer) {
+    const copy = button("tool", t("copy"), async () => {
+      try { await navigator.clipboard.writeText(data.answer); copy.textContent = t("copied"); }
+      catch { copy.textContent = t("copyFail"); }
+      setTimeout(() => copy.textContent = t("copy"), 1500);
+    });
+    foot.append(copy);
+  }
+  box.replaceChildren(body, list, foot);
+}
+
+function renderError(box, message, detail, question) {
+  box.classList.add("error");
+  box.replaceChildren(el("p", "", message));
+  if (detail) {
+    const d = el("details");
+    const text = el("div", "", detail); text.dir = "ltr";
+    d.append(el("summary", "", t("details")), text);
+    box.append(d);
+  }
+  box.append(button("tool", t("retry"), () => {
+    if (current) return;
+    box.previousElementSibling.remove(); box.remove();
+    ask(question);
+  }));
+}
+
+// ---------- Asking ----------
+let current = null;                            // the request in progress, if any
 
 async function ask(question) {
-  const rtl = /[\u0600-\u06FF]/.test(question);
-  addMsg(escapeHtml(question), "user", rtl);
-  const wait = addMsg("Searching the documents…", "bot");
-  send.disabled = true;
-  try {
-    const res = await fetch("/ask", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({
-        question,
-        k: parseInt(document.getElementById("k").value, 10) || 4,
-        use_llm: document.getElementById("llm").checked
-      })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || res.statusText);
+  if (current) return;
+  const request = current = new AbortController();
+  chat.querySelector(".welcome")?.remove();
 
-    const sources = data.sources.map(s =>
-      `<li><span class="src">[${escapeHtml(s.source)}, p.${s.page}]</span> score ${s.score}<br>${escapeHtml(s.text.slice(0, 300))}…</li>`
-    ).join("");
-    const answer = data.answer ? escapeHtml(data.answer) : "<i>Passages only (AI answer disabled).</i>";
-    wait.dir = data.language === "ar" ? "rtl" : "ltr";
-    wait.innerHTML = `${answer}
-      <details ${data.answer ? "" : "open"}><summary>Sources (${data.sources.length})</summary><ol>${sources}</ol></details>
-      <div class="meta">Language: ${data.language} · retrieval ${data.timing_ms.retrieval} ms · generation ${data.timing_ms.generation} ms</div>`;
-  } catch (err) {
-    wait.innerHTML = "⚠️ Error: " + escapeHtml(String(err.message || err));
+  const mine = el("div", "msg user", question); mine.dir = "auto";
+  const box = el("div", "msg bot");
+  const useLlm = $("llm").checked;
+  const status = el("div", "", t(useLlm ? "working" : "searching"));
+  const clock = el("span"); clock.setAttribute("aria-hidden", "true");
+  status.append(" ", clock);
+  const bar = el("div", "plane"); bar.append(el("i"));
+  box.append(status, bar);
+  chat.append(mine, box);
+  scroller.scrollTop = scroller.scrollHeight;
+  send.disabled = true;
+
+  const start = Date.now();
+  const timer = setInterval(() => clock.textContent = `${Math.round((Date.now() - start) / 1000)} s`, 1000);
+  try {
+    let res;
+    try {
+      res = await fetch("/ask", {
+        method: "POST", signal: request.signal,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question, lang, use_llm: useLlm,
+          k: Math.min(10, Math.max(1, parseInt($("k").value, 10) || 4))
+        })
+      });
+    } catch (e) {
+      if (!request.signal.aborted) renderError(box, t("errNet"), String(e.message || e), question);
+      return;
+    }
+    const data = await res.json().catch(() => null);
+    if (request.signal.aborted) return;
+    if (res.ok && data) renderReply(box, data);
+    else {
+      const detail = typeof data?.detail === "string" ? data.detail : JSON.stringify(data?.detail ?? res.status);
+      renderError(box, t(/11434|api\/chat/.test(detail) ? "errLlm" : "errAny"), detail, question);
+    }
+  } catch (e) {
+    renderError(box, t("errAny"), String(e.message || e), question);
   } finally {
-    send.disabled = false;
-    chat.scrollTop = chat.scrollHeight;
+    clearInterval(timer);
+    if (current === request) { current = null; send.disabled = false; }
+    if (mine.isConnected) mine.scrollIntoView({ block: "start" });   // read the answer from its beginning
   }
 }
 
-form.addEventListener("submit", e => {
+// ---------- Events ----------
+function fitInput() {
+  input.style.height = "50px";
+  input.style.height = Math.min(140, input.scrollHeight + 2) + "px";
+}
+$("form").addEventListener("submit", e => {
   e.preventDefault();
   const q = input.value.trim();
-  if (q.length >= 3) { input.value = ""; ask(q); }
+  if (q.length < 3 || current) return;
+  input.value = ""; fitInput(); ask(q);
 });
-document.querySelectorAll(".examples button").forEach(b => b.addEventListener("click", () => ask(b.textContent)));
+input.addEventListener("input", fitInput);
+input.addEventListener("keydown", e => {       // Enter sends, Shift+Enter adds a line
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("form").requestSubmit(); }
+});
+$("new").addEventListener("click", () => {
+  current?.abort(); current = null; send.disabled = false;
+  showWelcome(); scroller.scrollTop = 0; input.focus();
+});
+$("theme").addEventListener("click", () => {
+  theme = theme === "dark" ? "light" : "dark"; store.set("theme", theme); applySettings();
+});
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.lang; store.set("lang", lang); applySettings();
+}));
+
+showWelcome();
+applySettings();
 </script>
 </body>
 </html>
