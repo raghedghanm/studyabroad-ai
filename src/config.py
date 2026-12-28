@@ -9,6 +9,7 @@ load_dotenv(ROOT / ".env")
 
 # Folders
 RAW_DIR = ROOT / "data" / "raw"          # put your PDFs / .txt / .md files here
+VERIFIED_DIR = ROOT / "data" / "verified"  # hand-checked text for pages that extract badly
 DB_DIR = ROOT / "data" / "chroma"        # vector database (created automatically)
 COLLECTION = os.getenv("COLLECTION", "study_abroad")
 
