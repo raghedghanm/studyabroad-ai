@@ -59,6 +59,8 @@
   .cite.unknown { background:transparent; border:1px dashed var(--red); color:var(--red); }
   .sources { margin-top:16px; border-top:1px solid var(--line); padding-top:12px; }
   .sources h4 { margin:0 0 8px; font-size:14px; color:var(--muted); font-weight:600; }
+  .passed { margin:12px 0 0; padding:10px 14px; border:1px solid var(--red); border-radius:9px; font-size:15px; }
+  .passed strong { color:var(--red); }
   .nocite { margin:0 0 10px; font-size:14px; color:var(--red); }
   .source { border:1px solid var(--line); border-radius:9px; margin-bottom:8px; }
   .source summary { padding:9px 12px; cursor:pointer; font-size:14px; font-weight:600; }
@@ -144,6 +146,7 @@ const TEXT = {
     placeholder: "Type your question…", send: "Send", newChat: "New chat", dark: "Dark", light: "Light",
     useAi: "Write an AI answer", passages: "Passages to search:", disclaimer: "Always check dates on the official website.",
     working: "Reading the documents…", searching: "Searching the documents…", sources: "Passages found", page: "page", score: "similarity",
+    passed: "Already passed:", passedHelp: "Check the official website for the current calendar.",
     noCite: "The AI did not say which passage it used. Check the passages below.", noAi: "Here are the closest passages.", copy: "Copy answer", copied: "Copied", copyFail: "Copy failed", retry: "Try again",
     details: "Technical details", unknown: "This source was not in the passages found",
     errLlm: "The answer could not be written. Check that Ollama is running, then try again.",
@@ -159,6 +162,7 @@ const TEXT = {
     placeholder: "Écrivez votre question…", send: "Envoyer", newChat: "Nouveau chat", dark: "Sombre", light: "Clair",
     useAi: "Rédiger une réponse par IA", passages: "Passages à chercher :", disclaimer: "Vérifiez toujours les dates sur le site officiel.",
     working: "Lecture des documents…", searching: "Recherche dans les documents…", sources: "Passages trouvés", page: "page", score: "similarité",
+    passed: "Déjà passé :", passedHelp: "Consultez le site officiel pour le calendrier actuel.",
     noCite: "L'IA n'a pas indiqué le passage utilisé. Vérifiez les passages ci-dessous.", noAi: "Voici les passages les plus proches.", copy: "Copier la réponse", copied: "Copié", copyFail: "Échec de la copie", retry: "Réessayer",
     details: "Détails techniques", unknown: "Cette source ne figure pas dans les passages trouvés",
     errLlm: "La réponse n'a pas pu être rédigée. Vérifiez qu'Ollama est lancé, puis réessayez.",
@@ -174,6 +178,7 @@ const TEXT = {
     placeholder: "اكتب سؤالك…", send: "إرسال", newChat: "محادثة جديدة", dark: "داكن", light: "فاتح",
     useAi: "كتابة إجابة بالذكاء الاصطناعي", passages: "عدد المقاطع:", disclaimer: "تحقق دائمًا من المواعيد على الموقع الرسمي.",
     working: "جارٍ قراءة الوثائق…", searching: "جارٍ البحث في الوثائق…", sources: "المقاطع التي عُثر عليها", page: "صفحة", score: "التشابه",
+    passed: "مواعيد انقضت:", passedHelp: "راجع الموقع الرسمي لمعرفة الجدول الزمني الحالي.",
     noCite: "لم يحدد الذكاء الاصطناعي المقطع الذي استند إليه. راجع المقاطع أدناه.", noAi: "هذه أقرب المقاطع إلى سؤالك.", copy: "نسخ الإجابة", copied: "تم النسخ", copyFail: "تعذر النسخ", retry: "إعادة المحاولة",
     details: "تفاصيل تقنية", unknown: "هذا المصدر غير موجود ضمن المقاطع التي عُثر عليها",
     errLlm: "تعذرت كتابة الإجابة. تأكد من تشغيل Ollama ثم أعد المحاولة.",
@@ -303,6 +308,16 @@ function renderSource(s) {
   return card;
 }
 
+// Warns when the answer gives dates that are already over. The server finds them.
+function renderPassed(dates) {
+  const format = new Intl.DateTimeFormat({ en: "en-GB", fr: "fr-FR", ar: "ar-EG-u-nu-latn" }[lang],
+    { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const note = el("p", "passed");
+  note.append(el("strong", "", "⚠ " + t("passed")), " ",
+    dates.map(d => format.format(new Date(d))).join(lang === "ar" ? "، " : ", ") + ". " + t("passedHelp"));
+  return note;
+}
+
 function renderReply(box, data) {
   const cards = data.sources.map(renderSource);
   const cite = (file, page) => {
@@ -339,6 +354,7 @@ function renderReply(box, data) {
     foot.append(copy);
   }
   box.replaceChildren(body, list, foot);
+  if (data.passed_dates?.length) body.after(renderPassed(data.passed_dates));
 }
 
 function renderError(box, message, detail, question) {

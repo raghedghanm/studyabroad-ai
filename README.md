@@ -72,12 +72,15 @@ To use a local LLM: install [Ollama](https://ollama.com), then run `ollama pull 
 ```
 studyabroad-ai/
 ├── data/raw/          # your source documents (not committed)
+├── data/verified/     # hand-checked text for PDF pages that extract badly
 ├── src/
 │   ├── config.py      # all settings (.env)
 │   ├── chunking.py    # text cleaning + overlapping chunks
+│   ├── tables.py      # PDF tables -> sentences (keeps dates next to their titles)
 │   ├── ingest.py      # documents -> chunks -> embeddings -> ChromaDB
 │   ├── retrieve.py    # question -> top-k chunks
 │   ├── lang.py        # language detection (FR / EN / AR)
+│   ├── dates.py       # finds dates in an answer that have already passed
 │   ├── rag.py         # full pipeline: retrieve + generate + timing
 │   ├── llm.py         # prompt + LLM call (Ollama / OpenAI-compatible)
 │   ├── api.py         # FastAPI web API (/ask, /health)

@@ -2,6 +2,7 @@
 import time
 
 from src import config
+from src.dates import passed_dates
 from src.lang import detect_language
 
 
@@ -38,6 +39,7 @@ def answer(question: str, k: int = config.TOP_K, use_llm: bool = True,
         "question": question,
         "language": lang,
         "answer": text,
+        "passed_dates": passed_dates(text) if text else [],
         "sources": hits,
         "timing_ms": {"retrieval": round((t1 - t0) * 1000), "generation": round((t2 - t1) * 1000)},
     }

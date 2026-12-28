@@ -28,6 +28,9 @@ def main() -> None:
     if res["answer"]:
         print("\n=== Answer ===")
         print(res["answer"])
+    if res["passed_dates"]:
+        print("\nWARNING: already passed:", ", ".join(d.strftime("%d/%m/%Y") for d in res["passed_dates"]),
+              "- check the official website for the current calendar.")
     print(f"\n(retrieval {res['timing_ms']['retrieval']} ms, "
           f"generation {res['timing_ms']['generation']} ms)")
 

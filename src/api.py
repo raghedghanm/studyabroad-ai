@@ -3,6 +3,7 @@
 Run:  uvicorn src.api:app --reload
 Then open http://127.0.0.1:8000  (chat)  or  http://127.0.0.1:8000/docs  (API docs)
 """
+from datetime import date
 from pathlib import Path
 from typing import Literal
 
@@ -38,6 +39,7 @@ class AskResponse(BaseModel):
     question: str
     language: str
     answer: str | None
+    passed_dates: list[date]    # dates in the answer that are before today
     sources: list[Source]
     timing_ms: dict[str, int]
 
