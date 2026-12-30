@@ -83,12 +83,45 @@ studyabroad-ai/
 │   ├── dates.py       # finds dates in an answer that have already passed
 │   ├── rag.py         # full pipeline: retrieve + generate + timing
 │   ├── llm.py         # prompt + LLM call (Ollama / OpenAI-compatible)
+│   ├── evaluate.py    # measures search and answers on eval/questions.jsonl
 │   ├── api.py         # FastAPI web API (/ask, /health)
 │   └── ask.py         # command-line interface
 ├── static/index.html  # chat interface
 ├── notes/             # experiments and observations
 └── tests/             # pytest tests
 ```
+
+## Evaluation
+20 questions in English, French and Arabic (`eval/questions.jsonl`), scored by checking for key
+words in the passages and answers:
+
+```bash
+python -m src.evaluate                  # semantic and hybrid search + AI answers (several minutes)
+python -m src.evaluate --no-llm         # search only, fast
+python -m src.evaluate --modes hybrid   # one mode only
+```
+
+The report is written to `notes/eval_results.md` and replaced at each run.
+
+| Search (`llama3.2` 3B, 4 passages) | Right passage found | Correct answers | Answers with numbers not in the sources |
+|---|---|---|---|
+| Semantic | 15/18 | 10/19 | 0/20 |
+| Hybrid, equal weights | 10/18 | 9/19 | 1/20 |
+| **Hybrid, tuned (default)** | **15/18** | **9/19** | **0/20** |
+
+- **Tuning:** with equal weights, keywords pushed good passages out. They now count for 0.3
+  against 1.0 for meaning, and are skipped for Arabic questions, because the documents are mostly
+  in French and English.
+- **Hybrid is not better than semantic:** they are level on search, and one answer of difference
+  is not significant with 20 questions.
+- **Answers are the weak point:** the tuned version gets 5/7 in English, 3/7 in French and 1/5 in
+  Arabic. For 6 questions, the right passage was found but the answer was marked wrong.
+- **Limits:** the weights were chosen on these same questions, so the search score may be
+  optimistic. Key-word scoring is approximate. Two questions have no answer in the documents
+  (hence 18 for search), and one answer must be checked by hand (hence 19).
+
+Detailed reports: [before tuning](notes/eval_before_tuning.md),
+[after tuning](notes/eval_hybrid_tuned.md).
 
 ## Roadmap
 - [x] Week 1 – RAG core in the terminal

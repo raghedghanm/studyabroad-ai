@@ -1,0 +1,618 @@
+{
+ "settings": {
+  "k": 4,
+  "embed_model": "intfloat/multilingual-e5-small",
+  "llm": "llama3.2",
+  "search": "vector"
+ },
+ "summary": {
+  "search_found": [
+   14,
+   18
+  ],
+  "mrr": 0.472,
+  "answers_correct": [
+   11,
+   20
+  ],
+  "answers_correct_en": [
+   5,
+   7
+  ],
+  "answers_correct_fr": [
+   5,
+   7
+  ],
+  "answers_correct_ar": [
+   1,
+   6
+  ],
+  "citations_correct": [
+   12,
+   18
+  ],
+  "median_ms": 3706
+ },
+ "rows": [
+  {
+   "id": 1,
+   "lang": "en",
+   "type": "rule",
+   "question": "What is the age limit for the MEXT research student scholarship?",
+   "rank": 2,
+   "answer": "Applicants must have been born on or after April 2, 1992, but exceptions are limited to cases where MEXT deems that the applicant could not apply within the eligible age limit due to circumstances of their country (military service obligation, loss of educational opportunities due to disturbances of war, etc.). [mext_2027_research_guidelines_en.pdf, p.1]",
+   "ms": 14405,
+   "retrieved": [
+    [
+     "mext_2027_research_guidelines_en.pdf",
+     2
+    ],
+    [
+     "mext_2027_research_guidelines_en.pdf",
+     1
+    ],
+    [
+     "mext_2027_research_guidelines_en.pdf",
+     3
+    ],
+    [
+     "mext_2027_university_recommendation_en.pdf",
+     9
+    ]
+   ],
+   "correct": true,
+   "cited": true
+  },
+  {
+   "id": 2,
+   "lang": "en",
+   "type": "rule",
+   "question": "What is the age limit for MEXT undergraduate students?",
+   "rank": 1,
+   "answer": "Applicants, in principle, must be born on or after April 2, 2002 [mext_2027_university_recommendation_en.pdf, p.2]. \n\nNote that exceptions are limited to cases where the applicant could not apply within the eligible age limit due to circumstances of their country (military service obligation, loss of educational opportunities due to disturbances of war, etc.) [mext_2027_university_recommendation_en.pdf, p.2] and personal circumstances will not be considered for exceptions [mext_2027_university_recommendation_en.pdf, p.2].",
+   "ms": 3930,
+   "retrieved": [
+    [
+     "mext_2027_university_recommendation_en.pdf",
+     2
+    ],
+    [
+     "mext_2027_research_guidelines_en.pdf",
+     1
+    ],
+    [
+     "mext_2027_university_recommendation_en.pdf",
+     9
+    ],
+    [
+     "mext_2027_research_guidelines_en.pdf",
+     2
+    ]
+   ],
+   "correct": true,
+   "cited": true
+  },
+  {
+   "id": 3,
+   "lang": "en",
+   "type": "date",
+   "question": "When is the application period for the Aizu master's program, autumn 2027?",
+   "rank": 2,
+   "answer": "The application period for the Aizu Master's Program, Autumn 2027, is from Friday, April 2, 2027 To Friday, April 16, 2027 (JST) [aizu_master_2027_outside_japan_en.pdf, p.4].",
+   "ms": 3566,
+   "retrieved": [
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     1
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     4
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     7
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     7
+    ]
+   ],
+   "correct": true,
+   "cited": true
+  },
+  {
+   "id": 4,
+   "lang": "en",
+   "type": "date",
+   "question": "When are the Aizu master's admission results announced?",
+   "rank": 3,
+   "answer": "The announcement date for successful applicants is Friday, November 13, 2026 (JST) for Exam Category Code 2271 and Friday, June 11, 2027 (JST) for Exam Category Code 2272 [aizu_master_2027_outside_japan_en.pdf, p.7].",
+   "ms": 3740,
+   "retrieved": [
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     1
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     7
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     7
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     1
+    ]
+   ],
+   "correct": true,
+   "cited": true
+  },
+  {
+   "id": 5,
+   "lang": "en",
+   "type": "number",
+   "question": "What is the minimum IELTS score for the Aizu master's program?",
+   "rank": null,
+   "answer": "I don't know and suggest checking the official website [aizu_master_2027_outside_japan_en.pdf, p.1].",
+   "ms": 2520,
+   "retrieved": [
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     10
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     10
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     1
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     10
+    ]
+   ],
+   "correct": false,
+   "cited": false
+  },
+  {
+   "id": 6,
+   "lang": "en",
+   "type": "document",
+   "question": "What document from a professor is required to apply to the Aizu master's?",
+   "rank": null,
+   "answer": "The applicant must submit an e-mail that verifies their agreement with the expected research advisor if they are unable to obtain a seal or signature from the professor due to being in a remote place [aizu_master_2027_outside_japan_en.pdf, p.4]. \n\nAlternatively, the Aizu master's requires a Letter of Recommendation submitted by the recommender using their institutional email address [aizu_master_2027_outside_japan_en.pdf, p.3].",
+   "ms": 3794,
+   "retrieved": [
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     4
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     4
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     3
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     3
+    ]
+   ],
+   "correct": false,
+   "cited": false
+  },
+  {
+   "id": 7,
+   "lang": "en",
+   "type": "not_in_docs",
+   "question": "What is the application deadline for Harvard University?",
+   "rank": null,
+   "answer": "I don't know, and I suggest checking the official website because there is no mention of Harvard University in the provided context.",
+   "ms": 2770,
+   "retrieved": [
+    [
+     "mext_2027_research_guidelines_en.pdf",
+     8
+    ],
+    [
+     "mext_2027_research_guidelines_en.pdf",
+     8
+    ],
+    [
+     "mext_2027_research_guidelines_en.pdf",
+     9
+    ],
+    [
+     "mext_2027_university_recommendation_en.pdf",
+     3
+    ]
+   ],
+   "correct": true,
+   "cited": false
+  },
+  {
+   "id": 8,
+   "lang": "fr",
+   "type": "rule",
+   "question": "Quelle est la limite d'âge pour la bourse MEXT en tant qu'étudiant chercheur ?",
+   "rank": 1,
+   "answer": "Je n'ai pas trouvé de mention de la limite d'âge pour les étudiants chercheurs dans le contexte fourni. \n\nPour obtenir cette information, je vous recommande de vérifier l'official website du Ministère des Affaires Étrangères et du Commerce Exterieur (MEXT) japonais [mext_2027_research_guidelines_en.pdf, p.1].",
+   "ms": 4100,
+   "retrieved": [
+    [
+     "mext_2027_research_guidelines_en.pdf",
+     1
+    ],
+    [
+     "mext_2027_university_recommendation_en.pdf",
+     2
+    ],
+    [
+     "mext_2027_university_recommendation_en.pdf",
+     9
+    ],
+    [
+     "campusfrance_tn_tutoriel_candidat_2025-2026.pdf",
+     16
+    ]
+   ],
+   "correct": false,
+   "cited": true
+  },
+  {
+   "id": 9,
+   "lang": "fr",
+   "type": "date",
+   "question": "Quand commence la période de candidature pour le master de l'université d'Aizu ?",
+   "rank": 2,
+   "answer": "La période de candidature pour le master de l'université d'Aizu commence le 4 septembre 2026 et se termine le 18 septembre 2026 pour les admissions du printemps 2027 [aizu_master_2027_outside_japan_en.pdf, p.4]. \n\nPour les admissions automnales 2027, la période de candidature commence le 2 avril 2027 et se termine le 16 avril 2027 [aizu_master_2027_outside_japan_en.pdf, p.4].\n\nIl est important de noter que ces dates sont spécifiques à l'admission du printemps 2027 et à celle de l'automne 2027, il n'est pas mentionné d'autres périodes de candidature.",
+   "ms": 4227,
+   "retrieved": [
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     1
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     4
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     7
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     7
+    ]
+   ],
+   "correct": true,
+   "cited": true
+  },
+  {
+   "id": 10,
+   "lang": "fr",
+   "type": "number",
+   "question": "Quel score minimum en TOEIC faut-il pour le master d'Aizu ?",
+   "rank": 1,
+   "answer": "Pour être un candidat international au Master de Aizu, il faut avoir un score de TOEIC de 600 ou plus [aizu_master_2027_outside_japan_en.pdf, p.5]. \n\nIl n'y a pas d'informations spécifiques sur le score minimum en TOEIC pour les Masters de Aizu dans le passage fourni.",
+   "ms": 3706,
+   "retrieved": [
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     5
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     5
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     5
+    ],
+    [
+     "campusfrance_tn_tutoriel_parcours_2025-2026.pdf",
+     2
+    ]
+   ],
+   "correct": false,
+   "cited": true
+  },
+  {
+   "id": 11,
+   "lang": "fr",
+   "type": "document",
+   "question": "Les traductions des documents doivent-elles être faites par un traducteur assermenté ?",
+   "rank": 1,
+   "answer": "Les traductions des documents doivent être faîtes auprès d'un traducteur asserménté présent dans la liste de Campus France [campusfrance_tn_tutoriel_parcours_2025-2026.pdf, p.3]. \n\nCependant, il est important de noter que pour les études en France, une photocopie de l'attestation d'accès dans l'enseignement supérieur de votre pays avec sa traduction officielle doit être présente [france_dap_notice_2027-2028.pdf, p.3], ce qui suggère qu'une traduction par un traducteur asserménté n'est pas toujours nécessaire.",
+   "ms": 3875,
+   "retrieved": [
+    [
+     "france_dap_notice_2027-2028.pdf",
+     3
+    ],
+    [
+     "mext_2027_university_recommendation_en.pdf",
+     10
+    ],
+    [
+     "france_dap_notice_2027-2028.pdf",
+     3
+    ],
+    [
+     "campusfrance_tn_tutoriel_parcours_2025-2026.pdf",
+     3
+    ]
+   ],
+   "correct": true,
+   "cited": true
+  },
+  {
+   "id": 12,
+   "lang": "fr",
+   "type": "rule",
+   "question": "Combien de temps à l'avance faut-il arriver à l'entretien Campus France ?",
+   "rank": 2,
+   "answer": "Il est important de se présenter 30 minutes avant l'heure prévue pour l'entretien. \n\n[campusfrance_tn_entretien.pdf, p.1]",
+   "ms": 3272,
+   "retrieved": [
+    [
+     "campusfrance_tn_entretien.pdf",
+     1
+    ],
+    [
+     "campusfrance_tn_entretien.pdf",
+     1
+    ],
+    [
+     "campusfrance_dz_calendrier_2026-2027.pdf",
+     1
+    ],
+    [
+     "campusfrance_tn_tutoriel_candidat_2025-2026.pdf",
+     2
+    ]
+   ],
+   "correct": true,
+   "cited": true
+  },
+  {
+   "id": 13,
+   "lang": "fr",
+   "type": "rule",
+   "question": "Que se passe-t-il en cas d'absence non justifiée à l'entretien Campus France ?",
+   "rank": 2,
+   "answer": "En cas d'absence non justifiée à l'entretien Campus France, vous n'aurez plus le droit à un nouveau rendez-vous [campusfrance_tn_entretien.pdf, p.1].",
+   "ms": 3331,
+   "retrieved": [
+    [
+     "campusfrance_tn_entretien.pdf",
+     1
+    ],
+    [
+     "campusfrance_tn_entretien.pdf",
+     1
+    ],
+    [
+     "campusfrance_tn_tutoriel_candidat_2025-2026.pdf",
+     2
+    ],
+    [
+     "campusfrance_tn_entretien.pdf",
+     1
+    ]
+   ],
+   "correct": true,
+   "cited": true
+  },
+  {
+   "id": 14,
+   "lang": "fr",
+   "type": "not_in_docs",
+   "question": "Quel est le montant de la bourse Eiffel ?",
+   "rank": null,
+   "answer": "Je n'ai pas trouvé d'informations sur le montant de la bourse Eiffel dans le contexte fourni. Il est possible que vous deviez vérifier l'official website de Campus France pour obtenir cette information [campusfrance_tn_tutoriel_candidat_2025-2026.pdf, p.11].",
+   "ms": 3035,
+   "retrieved": [
+    [
+     "campusfrance_tn_tutoriel_candidat_2025-2026.pdf",
+     16
+    ],
+    [
+     "campusfrance_tn_tutoriel_candidat_2025-2026.pdf",
+     11
+    ],
+    [
+     "campusfrance_tn_entretien.pdf",
+     1
+    ],
+    [
+     "campusfrance_tn_tutoriel_candidat_2025-2026.pdf",
+     8
+    ]
+   ],
+   "correct": true,
+   "cited": false
+  },
+  {
+   "id": 15,
+   "lang": "ar",
+   "type": "rule",
+   "question": "ما هو الحد الأقصى للسن في منحة MEXT؟",
+   "rank": 2,
+   "answer": "حدها الأقصى للسن 30 سنة، ولكن هناك استثناءات مقبولة. \n\n* Undergraduate Students: applicants must be born on or after April 2, 2002 [mext_2027_university_recommendation_en.pdf, p.2].\n* Research Students: applicants must be born on or after April 2, 1992 [mext_2027_research_guidelines_en.pdf, p.1].",
+   "ms": 3233,
+   "retrieved": [
+    [
+     "mext_2027_university_recommendation_en.pdf",
+     9
+    ],
+    [
+     "mext_2027_research_guidelines_en.pdf",
+     1
+    ],
+    [
+     "mext_2027_university_recommendation_en.pdf",
+     2
+    ],
+    [
+     "mext_2027_research_guidelines_en.pdf",
+     2
+    ]
+   ],
+   "correct": false,
+   "cited": true
+  },
+  {
+   "id": 16,
+   "lang": "ar",
+   "type": "date",
+   "question": "متى تُعلن نتائج القبول في ماجستير جامعة آيزو؟",
+   "rank": null,
+   "answer": "يتم إعلان نتائج القبول في ماجستير جامعة آيزو بعد إصدار النتائج النهائية، مع تقديم الوثائق المطلوبة للدراسة. يُشجع الطلاب على التحقق من الوثائق المطلوبة مسبقًا من موقع الجامعة [aizu_master_2027_outside_japan_en.pdf, p.8].",
+   "ms": 4126,
+   "retrieved": [
+    [
+     "campusfrance_eg_calendrier_2026-2027_fr_en_ar.pdf",
+     3
+    ],
+    [
+     "campusfrance_eg_calendrier_2026-2027_fr_en_ar.pdf",
+     3
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     8
+    ],
+    [
+     "hosei_iist_guideline_2026_en.pdf",
+     1
+    ]
+   ],
+   "correct": false,
+   "cited": false
+  },
+  {
+   "id": 17,
+   "lang": "ar",
+   "type": "number",
+   "question": "ما هو الحد الأدنى لدرجة IELTS للقبول في ماجستير جامعة آيزو؟",
+   "rank": 2,
+   "answer": "الحد الأدنى لدرجة IELTS للقبول في ماجستير جامعة آيزو هو 5.5 أو أعلى [aizu_master_2027_outside_japan_en.pdf, p.5].",
+   "ms": 2854,
+   "retrieved": [
+    [
+     "hosei_iist_guideline_2026_en.pdf",
+     2
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     5
+    ],
+    [
+     "hosei_iist_guideline_2026_en.pdf",
+     5
+    ],
+    [
+     "hosei_iist_guideline_2026_en.pdf",
+     4
+    ]
+   ],
+   "correct": false,
+   "cited": true
+  },
+  {
+   "id": 18,
+   "lang": "ar",
+   "type": "date",
+   "question": "ما هو آخر أجل لإتمام التسجيل في جامعة آيزو؟",
+   "rank": null,
+   "answer": "لا أجد أي معلومات حول آخر أجل لإتمام التسجيل في جامعة آيزو من السंदरب المذكور. يُشجع الطلاب على التحقق من موقع الجامعة لتحديد الأجل الصحيح. \n\n[campusfrance_eg_calendrier_2026-2027_fr_en_ar.pdf, p.3]",
+   "ms": 3088,
+   "retrieved": [
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     8
+    ],
+    [
+     "campusfrance_eg_calendrier_2026-2027_fr_en_ar.pdf",
+     3
+    ],
+    [
+     "aizu_master_2027_outside_japan_en.pdf",
+     8
+    ],
+    [
+     "mext_2027_university_recommendation_en.pdf",
+     9
+    ]
+   ],
+   "correct": false,
+   "cited": false
+  },
+  {
+   "id": 19,
+   "lang": "ar",
+   "type": "document",
+   "question": "ما هي الوثائق التي يجب ترجمتها لملف Campus France؟",
+   "rank": 3,
+   "answer": "الوثائق التي يجب ترجمتها لملف Campus France هي:\n\n* جميع الدiplومات والمراجعات\n* attestations de stage/emploi\n* relevés منotes\n*\tletters de recommandation \n* CV المعدل \n\nتجب أن يتم الترجمة من العربية إلى الفرنسية باستخدام traducteur مسجل.",
+   "ms": 3294,
+   "retrieved": [
+    [
+     "campusfrance_tn_entretien.pdf",
+     1
+    ],
+    [
+     "campusfrance_dz_calendrier_2026-2027.pdf",
+     1
+    ],
+    [
+     "campusfrance_tn_tutoriel_parcours_2025-2026.pdf",
+     5
+    ],
+    [
+     "campusfrance_tn_tutoriel_parcours_2025-2026.pdf",
+     13
+    ]
+   ],
+   "correct": false,
+   "cited": false
+  },
+  {
+   "id": 20,
+   "lang": "ar",
+   "type": "rule",
+   "question": "كم من الوقت قبل مقابلة Campus France يجب أن أصل؟",
+   "rank": 3,
+   "answer": "يجب أن تصل إلى المقابلةCampus France 30 دقيقة قبل المواعيد المحددة، ويتطلب ذلك منك أن تكون على المكان المطلوب في الوقت المناسب.",
+   "ms": 3779,
+   "retrieved": [
+    [
+     "campusfrance_eg_calendrier_2026-2027_fr_en_ar.pdf",
+     3
+    ],
+    [
+     "campusfrance_eg_calendrier_2026-2027_fr_en_ar.pdf",
+     3
+    ],
+    [
+     "campusfrance_tn_entretien.pdf",
+     1
+    ],
+    [
+     "campusfrance_dz_calendrier_2026-2027.pdf",
+     1
+    ]
+   ],
+   "correct": true,
+   "cited": false
+  }
+ ]
+}

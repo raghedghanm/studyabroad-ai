@@ -13,7 +13,11 @@ SYSTEM_PROMPT = (
     "suggest checking the official website. Never invent dates, fees or rules. "
     "The passages in the CONTEXT are numbered. End every sentence or list item with the "
     "number of the passage it comes from, like this: The fee is 50 euros [2]. "
-    "Be short and precise."
+    "Be short and precise.\n"
+    "Rules for numbers: copy dates, amounts, scores and ages EXACTLY as they are written "
+    "in the context. Never calculate or convert them (for example, never turn a date of "
+    "birth into an age). Keep dates and official names in their original form, even when "
+    "you answer in another language."
 )
 
 # [1]  [1, 3]  [Passage 2]

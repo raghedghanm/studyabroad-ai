@@ -15,7 +15,7 @@ from src import config, rag
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
-app = FastAPI(title="StudyAbroad AI", version="0.2.0",
+app = FastAPI(title="StudyAbroad AI", version="0.3.0",
               description="Multilingual RAG assistant for study-abroad questions.")
 
 
@@ -24,6 +24,7 @@ class AskRequest(BaseModel):
                           examples=["What is the age limit for the MEXT scholarship?"])
     k: int = Field(config.TOP_K, ge=1, le=10)
     use_llm: bool = True
+    mode: Literal["hybrid", "semantic", "keyword"] = "hybrid"
     lang: Literal["fr", "en", "ar"] | None = Field(
         None, description="Answer language. Leave empty to use the question's language.")
 
@@ -33,14 +34,17 @@ class Source(BaseModel):
     page: int
     score: float
     text: str
+    found_by: str | None = None
 
 
 class AskResponse(BaseModel):
     question: str
     language: str
+    mode: str = "hybrid"
     answer: str | None
     passed_dates: list[date]    # dates in the answer that are before today
     sources: list[Source]
+    warnings: list[str] = []
     timing_ms: dict[str, int]
 
 
@@ -52,7 +56,7 @@ def health() -> dict:
 @app.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest) -> dict:
     try:
-        return rag.answer(req.question, req.k, req.use_llm, req.lang)
+        return rag.answer(req.question, req.k, req.use_llm, req.mode, req.lang)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:  # LLM not running, database missing, etc.

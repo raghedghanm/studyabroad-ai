@@ -1,0 +1,20 @@
+{"id": 1, "question": "What is the age limit for the MEXT research student scholarship?", "lang": "en", "type": "rule", "must_contain": ["1992"], "answer_must_contain": ["1992"]}
+{"id": 2, "question": "What is the age limit for MEXT undergraduate students?", "lang": "en", "type": "rule", "must_contain": ["2002"], "answer_must_contain": ["2002"]}
+{"id": 3, "question": "When is the application period for the Aizu master's program, autumn 2027?", "lang": "en", "type": "date", "must_contain": ["april", "16"], "answer_must_contain": ["16"]}
+{"id": 4, "question": "When are the Aizu master's admission results announced?", "lang": "en", "type": "date", "must_contain": ["june", "11"], "answer_must_contain": ["11"]}
+{"id": 5, "question": "What is the minimum IELTS score for the Aizu master's program?", "lang": "en", "type": "number", "must_contain": ["ielts", "3.5"], "answer_must_contain": ["3.5"]}
+{"id": 6, "question": "What document from a professor is required to apply to the Aizu master's?", "lang": "en", "type": "document", "must_contain": ["research advisor"], "answer_must_contain": ["advisor"]}
+{"id": 7, "question": "What is the application deadline for Harvard University?", "lang": "en", "type": "not_in_docs", "unanswerable": true}
+{"id": 8, "question": "Quelle est la limite d'âge pour la bourse MEXT en tant qu'étudiant chercheur ?", "lang": "fr", "type": "rule", "must_contain": ["1992"], "answer_must_contain": ["1992"]}
+{"id": 9, "question": "Quand commence la période de candidature pour le master de l'université d'Aizu ?", "lang": "fr", "type": "date", "must_contain": ["april", "16"], "answer_must_contain": ["16"]}
+{"id": 10, "question": "Quel score minimum en TOEIC faut-il pour le master d'Aizu ?", "lang": "fr", "type": "number", "must_contain": ["toeic", "500"], "answer_must_contain": ["500"]}
+{"id": 11, "question": "Les traductions des documents doivent-elles être faites par un traducteur assermenté ?", "lang": "fr", "type": "document", "must_contain": ["assermente"], "answer_must_contain": ["assermente"]}
+{"id": 12, "question": "Combien de temps à l'avance faut-il arriver à l'entretien Campus France ?", "lang": "fr", "type": "rule", "must_contain": ["30 min"], "answer_must_contain": ["30"]}
+{"id": 13, "question": "Que se passe-t-il en cas d'absence non justifiée à l'entretien Campus France ?", "lang": "fr", "type": "rule", "must_contain": ["absence non", "rendez-vous"], "answer_must_contain": ["rendez-vous"]}
+{"id": 14, "question": "Quel est le montant de la bourse Eiffel ?", "lang": "fr", "type": "not_in_docs", "unanswerable": true}
+{"id": 15, "question": "ما هو الحد الأقصى للسن في منحة MEXT؟", "lang": "ar", "type": "rule", "must_contain": ["1992"], "answer_must_contain": ["1992"]}
+{"id": 16, "question": "متى تُعلن نتائج القبول في ماجستير جامعة آيزو؟", "lang": "ar", "type": "date", "must_contain": ["june", "11"], "answer_must_contain": ["11"]}
+{"id": 17, "question": "ما هو الحد الأدنى لدرجة IELTS للقبول في ماجستير جامعة آيزو؟", "lang": "ar", "type": "number", "must_contain": ["ielts", "3.5"], "answer_must_contain": ["3.5"]}
+{"id": 18, "question": "ما هو آخر أجل لإتمام التسجيل في جامعة آيزو؟", "lang": "ar", "type": "date", "must_contain": ["june", "30"], "answer_must_contain": ["30"]}
+{"id": 19, "question": "ما هي الوثائق التي يجب ترجمتها لملف Campus France؟", "lang": "ar", "type": "document", "must_contain": ["tradu"], "answer_must_contain": []}
+{"id": 20, "question": "كم من الوقت قبل مقابلة Campus France يجب أن أصل؟", "lang": "ar", "type": "rule", "must_contain": ["30 min"], "answer_must_contain": ["30"]}

@@ -13,7 +13,7 @@ FAKE_HITS = [{"text": "Applicants must be born on or after April 2, 1992.",
 
 @pytest.fixture(autouse=True)
 def fake_pipeline(monkeypatch):
-    monkeypatch.setattr(rag, "_retrieve", lambda q, k: FAKE_HITS[:k])
+    monkeypatch.setattr(rag, "_retrieve", lambda q, k, mode: FAKE_HITS[:k])
     monkeypatch.setattr(rag, "_generate",
                         lambda q, hits, lang: f"[{lang}] Born on or after April 2, 1992 "
                                               f"[{hits[0]['source']}, p.1]")
@@ -49,6 +49,22 @@ def test_question_too_short_is_rejected():
 def test_home_page_served():
     r = client.get("/")
     assert r.status_code == 200 and "StudyAbroad AI" in r.text
+
+
+def test_mode_is_passed_and_returned():
+    r = client.post("/ask", json={"question": "Aizu application period", "mode": "semantic"})
+    assert r.status_code == 200 and r.json()["mode"] == "semantic"
+
+
+def test_unknown_mode_is_rejected():
+    r = client.post("/ask", json={"question": "Aizu application period", "mode": "magic"})
+    assert r.status_code == 422
+
+
+def test_invented_number_produces_warning(monkeypatch):
+    monkeypatch.setattr(rag, "_generate", lambda q, hits, lang: "The age limit is 30 years.")
+    data = client.post("/ask", json={"question": "What is the age limit for MEXT?"}).json()
+    assert data["warnings"] and "30" in data["warnings"][0]
 
 
 def test_chosen_language_overrides_detection():
