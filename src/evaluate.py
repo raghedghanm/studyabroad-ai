@@ -3,6 +3,7 @@
 Run:  python -m src.evaluate --no-llm                   (retrieval only, fast)
       python -m src.evaluate                            (retrieval + answers, needs Ollama)
       python -m src.evaluate --modes semantic hybrid -k 4
+      python -m src.evaluate --report notes/my_test.md  (do not replace the last report)
 
 Questions live in eval/questions.jsonl, one JSON object per line:
   question             the question (any language)
@@ -11,10 +12,11 @@ Questions live in eval/questions.jsonl, one JSON object per line:
   answer_must_contain  words/numbers a GOOD answer contains (use numbers: they work in every language)
   unanswerable         true if the answer is NOT in the documents (the app should say it doesn't know)
 
-Results are printed and saved to notes/eval_results.md
+Results, with every answer, are saved to notes/eval_results.md (or --report)
 """
 import argparse
 import json
+import re
 import time
 from pathlib import Path
 
@@ -30,14 +32,18 @@ REFUSALS = [
     # English
     "don't know", "do not know", "not mentioned", "no information", "not in the context",
     "does not contain", "doesn't contain", "cannot find", "can't find", "not provided",
-    "not specified", "no mention",
+    "not specified", "no mention", "does not provide", "doesn't provide", "does not mention",
+    "doesn't mention", "does not specify", "does not include", "not available in the",
     # French
     "je ne sais pas", "pas d'information", "aucune information", "ne contient pas",
     "ne mentionne pas", "pas mentionne", "ne precise pas", "pas precise", "pas dans le contexte",
+    "pas trouve d'information",
     # Arabic
     "لا اعرف", "لا أعرف", "لا توجد معلومات", "لا يحتوي", "غير متوفر", "لا تتوفر", "لا املك",
-    "لا أملك", "غير مذكور", "لم يذكر",
+    "لا أملك", "غير مذكور", "لم يذكر", "لا يوجد ذكر", "لا توجد اي معلومات", "لا اجد اي معلومات",
 ]
+# Small models sometimes mix languages: "Je ne know pas"
+MIXED_REFUSAL = re.compile(r"\bje ne (?:know|connais) pas\b")
 
 
 def load_questions(path: Path = QUESTIONS) -> list[dict]:
@@ -51,8 +57,8 @@ def contains_all(text: str, needles: list[str]) -> bool:
 
 
 def is_refusal(text: str) -> bool:
-    t = normalize(text)
-    return any(normalize(r) in t for r in REFUSALS)
+    t = normalize(text.replace("’", "'"))
+    return any(normalize(r) in t for r in REFUSALS) or bool(MIXED_REFUSAL.search(t))
 
 
 def score_one(item: dict, res: dict) -> dict:
@@ -60,12 +66,16 @@ def score_one(item: dict, res: dict) -> dict:
     ans = res["answer"] or ""
     out = {"retrieval": None, "answer": None, "hallucinated": bool(res["unsupported_numbers"])}
     if item.get("unanswerable"):
-        out["answer"] = is_refusal(ans) if res["answer"] is not None else None
+        # "I don't know, but maybe 1 January" is not a real refusal
+        out["answer"] = (is_refusal(ans) and not out["hallucinated"]
+                         if res["answer"] is not None else None)
     else:
         out["retrieval"] = contains_all(passages, item["must_contain"])
         expected = item.get("answer_must_contain", item["must_contain"])
         if res["answer"] is not None and expected:      # empty list = check by hand
-            out["answer"] = contains_all(ans, expected)
+            # A right number that is not in the passages is a lucky guess, not an answer
+            guessed = set(expected) & set(res["unsupported_numbers"])
+            out["answer"] = contains_all(ans, expected) and not guessed
     return out
 
 
@@ -86,6 +96,7 @@ def main() -> None:
                         choices=["semantic", "keyword", "hybrid"])
     parser.add_argument("-k", type=int, default=config.TOP_K)
     parser.add_argument("--no-llm", action="store_true", help="evaluate retrieval only")
+    parser.add_argument("--report", type=Path, default=REPORT, help="where to save the report")
     args = parser.parse_args()
 
     items = load_questions()
@@ -96,6 +107,7 @@ def main() -> None:
             t = time.perf_counter()
             res = answer(item["question"], args.k, use_llm=not args.no_llm, mode=mode)
             s = score_one(item, res)
+            s["text"], s["bad"] = res["answer"], res["unsupported_numbers"]
             s["seconds"] = time.perf_counter() - t
             s["top_source"] = (f"{res['sources'][0]['source']} p.{res['sources'][0]['page']}"
                                if res["sources"] else "-")
@@ -105,8 +117,10 @@ def main() -> None:
                   f"{item['question'][:60]}")
 
     # ---------- report ----------
+    model = {"ollama": config.OLLAMA_MODEL, "openai": config.OPENAI_MODEL}.get(
+        config.LLM_PROVIDER.lower(), config.LLM_PROVIDER)
     lines = ["# Evaluation results", "",
-             f"{len(items)} questions · k={args.k} · LLM: {'off' if args.no_llm else config.LLM_PROVIDER}",
+             f"{len(items)} questions · k={args.k} · LLM: {'off' if args.no_llm else model}",
              "", "| Mode | Retrieval hit@k | Answer correct | Answers with invented numbers |",
              "|---|---|---|---|"]
     for mode in args.modes:
@@ -125,10 +139,21 @@ def main() -> None:
         q = item["question"].replace("|", "/")
         lines.append(f"| {i + 1} | {item.get('lang', '')} | {item.get('type', '')} | {q} | {cells} |")
 
-    REPORT.parent.mkdir(exist_ok=True)
-    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("\n" + "\n".join(lines[:4 + 2 + len(args.modes)]))
-    print(f"\nFull report saved to {REPORT.relative_to(ROOT)}")
+    summary = lines[:4 + 2 + len(args.modes)]
+    if not args.no_llm:                         # keep the answers, to check the marks by hand
+        lines += ["", "## Answers"]
+        for i, item in enumerate(items):
+            lines += ["", f"### {i + 1}. {item['question']}"]
+            for m in args.modes:
+                s = results[m][i]
+                bad = f" · numbers not in sources: {', '.join(s['bad'])}" if s["bad"] else ""
+                quote = "\n".join("> " + x for x in (s["text"] or "").splitlines())
+                lines += ["", f"**{m}** {mark(s['answer'])}{bad}", "", quote]
+
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n" + "\n".join(summary))
+    print(f"\nFull report saved to {args.report}")
 
 
 if __name__ == "__main__":

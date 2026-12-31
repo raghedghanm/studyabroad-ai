@@ -45,6 +45,7 @@ class AskResponse(BaseModel):
     passed_dates: list[date]    # dates in the answer that are before today
     sources: list[Source]
     warnings: list[str] = []
+    unsupported_numbers: list[str] = []     # numbers in the answer that are not in the sources
     timing_ms: dict[str, int]
 
 

@@ -9,6 +9,7 @@ from src.bm25 import ARABIC_DIGITS
 
 CITATION = re.compile(r"\[[^\]]*\]")                        # [file.pdf, p.3]
 PAGE_REF = re.compile(r"\b(?:p|page|pages|pp|صفحة)\.?\s*\d+", re.IGNORECASE)
+LIST_MARKER = re.compile(r"^\s*\d{1,2}[.)]\s+", re.MULTILINE)   # "1. " at the start of a line
 NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
 
 
@@ -25,4 +26,5 @@ def unsupported_numbers(answer: str, hits: list[dict]) -> list[str]:
     source_numbers = set()
     for h in hits:
         source_numbers |= numbers_in(h["text"])
+    answer = LIST_MARKER.sub("", answer)
     return sorted(numbers_in(answer) - source_numbers, key=lambda n: float(n))

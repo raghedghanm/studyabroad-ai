@@ -81,3 +81,9 @@ def test_passed_dates_are_reported(monkeypatch):
     monkeypatch.setattr(rag, "_generate", lambda q, hits, lang: f"Before {yesterday:%d/%m/%Y}")
     data = client.post("/ask", json={"question": "What is the deadline?"}).json()
     assert data["passed_dates"] == [yesterday.isoformat()]
+
+
+def test_unsupported_numbers_are_sent_to_the_page(monkeypatch):
+    monkeypatch.setattr(rag, "_generate", lambda q, hits, lang: "The age limit is 30 years.")
+    data = client.post("/ask", json={"question": "What is the age limit for MEXT?"}).json()
+    assert data["unsupported_numbers"] == ["30"]

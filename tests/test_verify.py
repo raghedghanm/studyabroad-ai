@@ -22,3 +22,8 @@ def test_arabic_digits_are_understood():
 
 def test_decimal_scores():
     assert unsupported_numbers("IELTS 3,5", HITS) == []
+
+
+def test_list_numbering_is_not_flagged():
+    assert unsupported_numbers("1. Passport\n2) Photo", [{"text": "Passport and photo"}]) == []
+    assert unsupported_numbers("1. The fee is 99 euros", [{"text": "The fee is 50 euros"}]) == ["99"]

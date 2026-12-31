@@ -6,107 +6,124 @@
 <title>StudyAbroad AI</title>
 <style>
   :root {
-    --bg:#eef2f5; --card:#fff; --ink:#16293b; --muted:#566879; --line:#d3dce4;
-    --navy:#173f63; --on-navy:#fff; --red:#bd3a26; --soft:#e2ebf3; --stripe:#2b6ca3;
+    --bg:#f3f6ff; --card:#fff; --ink:#171c46; --muted:#555b80; --line:#d9dff5;
+    --blue:#2a44e0; --on-blue:#fff; --link:#2a44e0; --soft:#e6ebff; --coral:#ff6a4d; --sun:#ffc93c; --alert:#b8321a; --alert-bg:#fff0eb;
+    --shadow:0 10px 30px rgb(35 48 130 / .13);
     color-scheme: light;
   }
   :root[data-theme="dark"] {
-    --bg:#0f1a24; --card:#182734; --ink:#e6edf3; --muted:#9fb0bf; --line:#2c3e4e;
-    --navy:#8fc1ea; --on-navy:#0f1a24; --red:#f08a76; --soft:#213546; --stripe:#4a8cc4;
+    --bg:#0d1130; --card:#181e4a; --ink:#eef0ff; --muted:#aeb5dc; --line:#2f376f;
+    --blue:#4a63f5; --on-blue:#fff; --link:#a9b7ff; --soft:#262e66; --coral:#ff8a70; --sun:#ffc93c; --alert:#ffa793; --alert-bg:#3a1f38;
+    --shadow:0 10px 30px rgb(0 0 0 / .35);
     color-scheme: dark;
   }
   * { box-sizing:border-box; }
   body { margin:0; height:100vh; height:100dvh; display:flex; flex-direction:column;
-         font:16px/1.55 "Segoe UI", system-ui, Tahoma, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+         font:16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, Tahoma, Arial, sans-serif; background:var(--bg); color:var(--ink); }
   button, textarea, input { font:inherit; color:inherit; }
   button { cursor:pointer; }
-  :focus-visible { outline:3px solid var(--stripe); outline-offset:2px; }
-  .wrap { width:100%; max-width:860px; margin:0 auto; padding-inline:20px; }
+  :focus-visible { outline:3px solid var(--coral); outline-offset:2px; }
+  .wrap { width:100%; max-width:960px; margin:0 auto; padding-inline:20px; }
 
-  /* Header with an airmail-envelope edge */
-  header { background:var(--card); }
-  header .wrap { display:flex; align-items:center; gap:8px; padding-block:12px; }
-  .brand { font-size:19px; font-weight:700; margin:0; margin-inline-end:auto; white-space:nowrap; }
-  .airmail { height:6px; background:repeating-linear-gradient(115deg,
-             var(--red) 0 18px, var(--card) 18px 30px, var(--stripe) 30px 48px, var(--card) 48px 60px); }
-  .tool { min-height:36px; border:1px solid var(--line); background:transparent; border-radius:8px; padding:4px 11px; font-size:14px; }
+  /* Header */
+  header .wrap { display:flex; align-items:center; gap:8px; padding-block:14px; }
+  .brand { display:flex; align-items:center; gap:10px; font-size:19px; font-weight:800; margin:0; margin-inline-end:auto; white-space:nowrap; }
+  .brand svg { width:36px; height:36px; }
+  .tool { min-height:38px; border:0; background:transparent; border-radius:10px; padding:4px 12px; font-size:14px; font-weight:600; }
   .tool:hover { background:var(--soft); }
-  .langs { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-  .langs button { min-height:34px; border:0; background:transparent; padding:4px 10px; font-size:14px; }
-  .langs button:focus-visible { outline-offset:-3px; }
-  .langs button[aria-pressed="true"] { background:var(--navy); color:var(--on-navy); }
+  .langs { display:flex; gap:2px; padding:3px; border-radius:12px; background:var(--soft); }
+  .langs button { min-height:32px; min-width:38px; border:0; border-radius:9px; background:transparent; padding:2px 10px; font-size:14px; font-weight:600; }
+  .langs button[aria-pressed="true"] { background:var(--blue); color:var(--on-blue); }
+
+  /* Welcome */
+  #scroll { flex:1; overflow-y:auto; }
+  #chat { padding-block:16px 28px; }
+  .welcome h2 { font-size:clamp(32px, 5.6vw, 54px); font-weight:800; line-height:1.08; letter-spacing:-.02em; margin:12px 0 14px; max-width:15em; text-wrap:balance; }
+  [lang="ar"] .welcome h2 { letter-spacing:0; line-height:1.3; }
+  .welcome > p { font-size:18px; color:var(--muted); margin:0 0 26px; max-width:56ch; }
+  .places { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .place { background:var(--card); border-radius:22px; overflow:hidden; box-shadow:var(--shadow); }
+  .place > svg { display:block; width:100%; height:150px; }
+  .place h3 { margin:14px 20px 6px; font-size:24px; font-weight:800; }
+  .place div { display:grid; gap:8px; padding:0 14px 16px; }
+  .place button { display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:start; border:0; border-radius:12px;
+                  background:var(--soft); padding:11px 14px; font-weight:600; line-height:1.35; }
+  .place button::after { content:"→"; color:var(--link); font-size:18px; }
+  [dir="rtl"] .place button::after { content:"←"; }
+  .place button:hover { background:var(--blue); color:var(--on-blue); }
+  .place button:hover::after { color:inherit; }
 
   /* Conversation */
-  #scroll { flex:1; overflow-y:auto; }
-  #chat { padding-block:28px; }
-  .welcome h2 { font-size:clamp(27px, 5vw, 40px); line-height:1.15; margin:3vh 0 12px; max-width:17em; text-wrap:balance; }
-  .welcome > p { color:var(--muted); margin:0 0 28px; max-width:58ch; }
-  .places { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  .place { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
-  .place h3 { margin:0 0 10px; font-size:18px; }
-  .place button { display:block; width:100%; text-align:start; border:0; border-top:1px solid var(--line);
-                  background:transparent; padding:12px 0; color:var(--navy); }
-  .place button:hover { text-decoration:underline; }
-
   .msg { margin-bottom:20px; overflow-wrap:anywhere; }
-  .user { width:fit-content; max-width:80%; margin-inline-start:auto; background:var(--navy); color:var(--on-navy);
-          padding:10px 16px; border-radius:14px; border-end-end-radius:3px; }
-  .bot { background:var(--card); border:1px solid var(--line); border-radius:14px; border-end-start-radius:3px; padding:18px 20px; }
+  .user { width:fit-content; max-width:80%; margin-inline-start:auto; background:var(--blue); color:var(--on-blue);
+          padding:11px 18px; border-radius:20px; border-end-end-radius:5px; font-weight:600; }
+  .bot { background:var(--card); border-radius:20px; border-end-start-radius:5px; padding:20px 22px; box-shadow:var(--shadow); }
+  .answer { font-size:17px; }
   .answer p { margin:0 0 10px; } .answer ul, .answer ol { margin:0 0 10px; padding-inline-start:24px; }
-  .cite { display:inline-block; border:0; background:var(--soft); color:var(--navy); border-radius:6px;
-          padding:1px 8px; font-size:13px; margin-inline:2px; }
+  .cite { display:inline-block; border:0; background:var(--soft); color:var(--link); border-radius:8px;
+          padding:2px 9px; font-size:13px; font-weight:600; margin-inline:2px; }
   .cite:hover { text-decoration:underline; }
-  .cite.unknown { background:transparent; border:1px dashed var(--red); color:var(--red); }
-  .sources { margin-top:16px; border-top:1px solid var(--line); padding-top:12px; }
+  .cite.unknown { background:transparent; border:1px dashed var(--alert); color:var(--alert); }
+  .sources { margin-top:18px; }
   .sources h4 { margin:0 0 8px; font-size:14px; color:var(--muted); font-weight:600; }
-  .passed { margin:12px 0 0; padding:10px 14px; border:1px solid var(--red); border-radius:9px; font-size:15px; }
-  .passed strong { color:var(--red); }
-  .nocite { margin:0 0 10px; font-size:14px; color:var(--red); }
-  .source { border:1px solid var(--line); border-radius:9px; margin-bottom:8px; }
-  .source summary { padding:9px 12px; cursor:pointer; font-size:14px; font-weight:600; }
+  .alert { margin:12px 0 0; padding:11px 15px; background:var(--alert-bg); border:1px solid var(--alert); border-radius:12px; font-size:15px; }
+  .alert strong { color:var(--alert); }
+  .nocite { margin:0 0 10px; font-size:14px; color:var(--alert); }
+  .source { border:1px solid var(--line); border-radius:12px; margin-bottom:8px; }
+  .source summary { padding:10px 14px; cursor:pointer; font-size:14px; font-weight:600; }
   .source summary span { color:var(--muted); font-weight:400; }
   .source blockquote { margin:0; padding:4px 14px 14px; font-size:14px; white-space:pre-wrap; }
   .source .file { padding:0 14px 6px; font-size:12px; color:var(--muted); }
-  .source.hit { border-color:var(--red); }
+  .source.hit { border-color:var(--link); box-shadow:0 0 0 2px var(--link); }
   .foot { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px; font-size:13px; color:var(--muted); }
   .foot span { margin-inline-end:auto; }
-  .error { border-color:var(--red); }
+  .foot .tool, .error .tool { background:var(--soft); }
+  .error { border:1px solid var(--alert); }
   .error p { margin:0 0 12px; }
   .error details { font-size:13px; color:var(--muted); margin-bottom:12px; }
 
-  .plane { height:3px; margin-top:12px; border-radius:2px; background:var(--soft); overflow:hidden; }
-  .plane i { display:block; height:100%; width:30%; background:var(--red); border-radius:2px; animation:fly 1.6s ease-in-out infinite alternate; }
-  @keyframes fly { from { margin-inline-start:0; } to { margin-inline-start:70%; } }
+  /* While waiting: a paper plane crosses a dotted route */
+  .plane { height:26px; margin-top:12px; overflow:hidden; background:linear-gradient(var(--line), var(--line)) center / 100% 2px no-repeat; }
+  .plane i { display:block; width:30px; height:26px; animation:fly 2.6s ease-in-out infinite;
+             background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 26'%3E%3Cpath d='M1 3 29 13 1 23l5-10z' fill='%23ff6a4d'/%3E%3Cpath d='M6 13h23L1 23z' fill='%23d9452a'/%3E%3C/svg%3E"); }
+  [dir="rtl"] .plane i { transform:scaleX(-1); }
+  @keyframes fly { from { margin-inline-start:-30px; } to { margin-inline-start:100%; } }
 
   /* Composer */
-  footer { background:var(--card); border-top:1px solid var(--line); padding-block:14px 10px; }
-  form { display:flex; gap:10px; align-items:flex-end; }
-  textarea { flex:1; min-width:0; resize:none; height:50px; max-height:140px; padding:11px 14px;
-             border:1px solid var(--muted); border-radius:10px; background:var(--bg); }
+  footer { padding-block:8px 12px; }
+  form { display:flex; gap:8px; align-items:flex-end; padding:7px; background:var(--card); border:2px solid var(--blue); border-radius:20px; box-shadow:var(--shadow); }
+  form:focus-within { border-color:var(--coral); }
+  textarea { flex:1; min-width:0; resize:none; height:50px; max-height:140px; padding:12px 14px; font-size:17px;
+             border:0; border-radius:14px; background:transparent; }
+  textarea:focus-visible { outline:none; }
   textarea::placeholder { color:var(--muted); opacity:1; }
   textarea:placeholder-shown { direction:inherit; }
-  #send { height:50px; border:0; border-radius:10px; padding:0 22px; background:var(--navy); color:var(--on-navy); font-weight:600; }
-  #send:disabled { opacity:.5; cursor:wait; }
-  .opts { display:flex; flex-wrap:wrap; gap:4px 20px; align-items:center; margin-top:8px; font-size:13px; color:var(--muted); }
+  #send { height:50px; border:0; border-radius:14px; padding:0 26px; background:var(--blue); color:var(--on-blue); font-weight:700; }
+  #send:hover { filter:brightness(1.12); }
+  #send:disabled { opacity:.55; cursor:wait; }
+  .opts { display:flex; flex-wrap:wrap; gap:4px 20px; align-items:center; margin-top:9px; padding-inline:8px; font-size:13px; color:var(--muted); }
   .opts label { display:flex; align-items:center; gap:6px; }
-  .opts input[type=number] { width:52px; border:1px solid var(--line); border-radius:6px; background:var(--bg); padding:1px 6px; }
+  .opts input[type=checkbox] { accent-color:var(--blue); }
+  .opts input[type=number] { width:52px; border:1px solid var(--line); border-radius:7px; background:var(--card); padding:1px 6px; }
 
   @media (max-width:620px) {
     .wrap { padding-inline:14px; }
-    header .wrap { flex-wrap:wrap; }
+    header .wrap { flex-wrap:wrap; padding-block:10px 6px; }
     .brand { width:100%; }
     .langs { margin-inline-end:auto; }
-    .places { grid-template-columns:1fr; }
+    .welcome > p { font-size:16px; margin-bottom:20px; }
+    .places { grid-template-columns:1fr; gap:16px; }
+    .place > svg { height:120px; }
     .user { max-width:90%; }
-    #send { padding:0 16px; }
+    #send { padding:0 18px; }
   }
-  @media (prefers-reduced-motion:reduce) { .plane i { animation:none; width:100%; } }
+  @media (prefers-reduced-motion:reduce) { .plane i { animation:none; margin-inline-start:45%; } }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <h1 class="brand">StudyAbroad AI</h1>
+    <h1 class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#ff6a4d"/><path d="M8 17 28 8l-7 20-4-8z" fill="#fff"/><path d="M28 8 17 20l4 8z" fill="#ffd9cf"/></svg>StudyAbroad AI</h1>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
       <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
@@ -115,7 +132,6 @@
     <button type="button" class="tool" id="theme"></button>
     <button type="button" class="tool" id="new" data-t="newChat"></button>
   </div>
-  <div class="airmail"></div>
 </header>
 
 <div id="scroll"><main id="chat" class="wrap" aria-live="polite"></main></div>
@@ -134,19 +150,38 @@
   </div>
 </footer>
 
+<!-- Drawings for the two destination cards -->
+<template id="art-france"><svg viewBox="0 0 440 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <rect width="440" height="150" fill="#a9ccff"/><circle cx="318" cy="52" r="27" fill="#ffc93c"/>
+  <g fill="#fff"><path d="M58 52a13 13 0 0 1 25-5 11 11 0 0 1 17 9 7 7 0 0 1-2 0H62a6 6 0 0 1-4-4z"/><path d="M352 78a11 11 0 0 1 21-4 9 9 0 0 1 14 8h-32a5 5 0 0 1-3-4z"/></g>
+  <g fill="#6f97ee"><path d="M0 104h52v46H0zM52 116h46v34H52zM340 112h48v38h-48zM388 100h52v50h-52z"/></g>
+  <g fill="#2a44e0"><path d="M18 122l7-14h48l7 14v28H18zM96 130l6-12h42l6 12v20H96zM290 128l6-12h44l6 12v22h-56zM358 120l7-14h50l7 14v30h-64z"/></g>
+  <g fill="#ffe08a"><path d="M28 128h7v11h-7zM45 128h7v11h-7zM62 128h7v11h-7zM106 134h6v9h-6zM121 134h6v9h-6zM136 134h6v9h-6zM301 133h6v10h-6zM316 133h6v10h-6zM331 133h6v10h-6zM369 126h7v12h-7zM387 126h7v12h-7zM405 126h7v12h-7z"/></g>
+  <g fill="#171c46"><path d="M220 8l3 48q4 52 33 94h-19q-7-22-17-22t-17 22h-19q29-42 33-94z"/><path d="M196 104h48v7h-48zM207 68h26v5h-26z"/></g>
+</svg></template>
+<template id="art-japan"><svg viewBox="0 0 440 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <rect width="440" height="150" fill="#ffc4c4"/><circle cx="292" cy="56" r="37" fill="#f4452f"/>
+  <path d="M50 150 172 40q16-9 34 0l128 110z" fill="#4457c9"/>
+  <path d="M172 40q16-9 34 0l30 26-15 10-12-11-14 17-14-16-14 13-16-12z" fill="#fff"/>
+  <path d="M0 150v-18q60-22 130-4t150-2 160-6v30z" fill="#171c46"/>
+  <g fill="#f4452f"><path d="M326 74q46 9 96 0l-3 12q-45 7-90 0zM336 97h76v7h-76zM344 84h9v58h-9zM395 84h9v58h-9zM370 86h8v13h-8z"/></g>
+  <g fill="#fff"><ellipse cx="54" cy="40" rx="6" ry="3.500" transform="rotate(30 54 40)"/><ellipse cx="96" cy="70" rx="6" ry="3.500" transform="rotate(-25 96 70)"/><ellipse cx="30" cy="84" rx="5" ry="3" transform="rotate(10 30 84)"/><ellipse cx="386" cy="34" rx="6" ry="3.500" transform="rotate(-35 386 34)"/><ellipse cx="122" cy="26" rx="5" ry="3" transform="rotate(40 122 26)"/></g>
+</svg></template>
+
 <script>
 // ---------- Interface text ----------
 const TEXT = {
   en: {
-    title: "Where do you want to study?",
-    intro: "Ask in any of the three languages. Answers come in the language selected above, written from official documents you can open and check.",
+    title: "Your studies abroad start with one question.",
+    intro: "Ask about studying in France or Japan. You get an answer from official documents, with the page it came from so you can check it.",
     france: "France", japan: "Japan",
-    franceQ: ["What documents do I need for Campus France?", "How do I prepare for the Campus France interview?"],
+    franceQ: ["What documents do I need for Campus France?", "How early should I arrive at the Campus France interview?"],
     japanQ: ["What is the age limit for the MEXT scholarship?", "Who can apply for the MEXT research student scholarship?"],
     placeholder: "Type your question…", send: "Send", newChat: "New chat", dark: "Dark", light: "Light",
     useAi: "Write an AI answer", passages: "Passages to search:", disclaimer: "Always check dates on the official website.",
     working: "Reading the documents…", searching: "Searching the documents…", sources: "Passages found", page: "page", score: "similarity",
     passed: "Already passed:", passedHelp: "Check the official website for the current calendar.",
+    unsupported: "Not found in the passages:", unsupportedHelp: "The AI may have made up these numbers. Check them on the official website.",
     noCite: "The AI did not say which passage it used. Check the passages below.", noAi: "Here are the closest passages.", copy: "Copy answer", copied: "Copied", copyFail: "Copy failed", retry: "Try again",
     details: "Technical details", unknown: "This source was not in the passages found",
     errLlm: "The answer could not be written. Check that Ollama is running, then try again.",
@@ -154,15 +189,16 @@ const TEXT = {
     errAny: "Something went wrong. Try again."
   },
   fr: {
-    title: "Où voulez-vous étudier ?",
-    intro: "Posez votre question en français, anglais ou arabe. La réponse sera dans la langue choisie en haut, rédigée à partir de documents officiels que vous pouvez consulter.",
+    title: "Vos études à l'étranger commencent par une question.",
+    intro: "Posez votre question sur les études en France ou au Japon. La réponse vient de documents officiels, avec la page d'origine pour la vérifier.",
     france: "France", japan: "Japon",
-    franceQ: ["Quels documents faut-il pour Campus France ?", "Comment préparer l'entretien Campus France ?"],
+    franceQ: ["Quels documents faut-il pour Campus France ?", "Combien de temps à l'avance faut-il arriver à l'entretien Campus France ?"],
     japanQ: ["Quelle est la limite d'âge pour la bourse MEXT ?", "Quelles sont les conditions de la bourse du gouvernement japonais MEXT ?"],
     placeholder: "Écrivez votre question…", send: "Envoyer", newChat: "Nouveau chat", dark: "Sombre", light: "Clair",
     useAi: "Rédiger une réponse par IA", passages: "Passages à chercher :", disclaimer: "Vérifiez toujours les dates sur le site officiel.",
     working: "Lecture des documents…", searching: "Recherche dans les documents…", sources: "Passages trouvés", page: "page", score: "similarité",
     passed: "Déjà passé :", passedHelp: "Consultez le site officiel pour le calendrier actuel.",
+    unsupported: "Introuvable dans les passages :", unsupportedHelp: "L'IA a peut-être inventé ces chiffres. Vérifiez-les sur le site officiel.",
     noCite: "L'IA n'a pas indiqué le passage utilisé. Vérifiez les passages ci-dessous.", noAi: "Voici les passages les plus proches.", copy: "Copier la réponse", copied: "Copié", copyFail: "Échec de la copie", retry: "Réessayer",
     details: "Détails techniques", unknown: "Cette source ne figure pas dans les passages trouvés",
     errLlm: "La réponse n'a pas pu être rédigée. Vérifiez qu'Ollama est lancé, puis réessayez.",
@@ -170,15 +206,16 @@ const TEXT = {
     errAny: "Une erreur s'est produite. Réessayez."
   },
   ar: {
-    title: "أين تريد أن تدرس؟",
-    intro: "اطرح سؤالك بالفرنسية أو الإنجليزية أو العربية. تُكتب الإجابة باللغة المختارة في الأعلى، اعتمادًا على وثائق رسمية يمكنك الاطلاع عليها.",
+    title: "دراستك في الخارج تبدأ بسؤال.",
+    intro: "اسأل عن الدراسة في فرنسا أو اليابان. تأتيك الإجابة من وثائق رسمية، مع رقم الصفحة لتتحقق منها بنفسك.",
     france: "فرنسا", japan: "اليابان",
-    franceQ: ["ما هي الوثائق المطلوبة لكامبوس فرانس؟", "كيف أستعد لمقابلة كامبوس فرانس؟"],
+    franceQ: ["ما هي الوثائق المطلوبة لكامبوس فرانس؟", "كم من الوقت قبل مقابلة Campus France يجب أن أصل؟"],
     japanQ: ["ما هو الحد الأقصى للسن في منحة MEXT؟", "ما هي شروط منحة الحكومة اليابانية؟"],
     placeholder: "اكتب سؤالك…", send: "إرسال", newChat: "محادثة جديدة", dark: "داكن", light: "فاتح",
     useAi: "كتابة إجابة بالذكاء الاصطناعي", passages: "عدد المقاطع:", disclaimer: "تحقق دائمًا من المواعيد على الموقع الرسمي.",
     working: "جارٍ قراءة الوثائق…", searching: "جارٍ البحث في الوثائق…", sources: "المقاطع التي عُثر عليها", page: "صفحة", score: "التشابه",
     passed: "مواعيد انقضت:", passedHelp: "راجع الموقع الرسمي لمعرفة الجدول الزمني الحالي.",
+    unsupported: "أرقام غير موجودة في المقاطع:", unsupportedHelp: "ربما اختلق الذكاء الاصطناعي هذه الأرقام. تحقق منها على الموقع الرسمي.",
     noCite: "لم يحدد الذكاء الاصطناعي المقطع الذي استند إليه. راجع المقاطع أدناه.", noAi: "هذه أقرب المقاطع إلى سؤالك.", copy: "نسخ الإجابة", copied: "تم النسخ", copyFail: "تعذر النسخ", retry: "إعادة المحاولة",
     details: "تفاصيل تقنية", unknown: "هذا المصدر غير موجود ضمن المقاطع التي عُثر عليها",
     errLlm: "تعذرت كتابة الإجابة. تأكد من تشغيل Ollama ثم أعد المحاولة.",
@@ -250,8 +287,9 @@ function showWelcome() {
   const places = el("div", "places");
   for (const place of ["france", "japan"]) {
     const card = el("div", "place");
-    card.append(el("h3", "", t(place)));
-    t(place + "Q").forEach(q => card.append(button("", q, () => ask(q))));
+    const questions = el("div");
+    t(place + "Q").forEach(q => questions.append(button("", q, () => ask(q))));
+    card.append($("art-" + place).content.cloneNode(true), el("h3", "", t(place)), questions);
     places.append(card);
   }
   box.append(el("h2", "", t("title")), el("p", "", t("intro")), places);
@@ -308,14 +346,17 @@ function renderSource(s) {
   return card;
 }
 
+function renderAlert(title, items, help) {
+  const note = el("p", "alert");
+  note.append(el("strong", "", "⚠ " + title), " ", items.join(lang === "ar" ? "، " : ", ") + ". " + help);
+  return note;
+}
+
 // Warns when the answer gives dates that are already over. The server finds them.
 function renderPassed(dates) {
   const format = new Intl.DateTimeFormat({ en: "en-GB", fr: "fr-FR", ar: "ar-EG-u-nu-latn" }[lang],
     { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const note = el("p", "passed");
-  note.append(el("strong", "", "⚠ " + t("passed")), " ",
-    dates.map(d => format.format(new Date(d))).join(lang === "ar" ? "، " : ", ") + ". " + t("passedHelp"));
-  return note;
+  return renderAlert(t("passed"), dates.map(d => format.format(new Date(d))), t("passedHelp"));
 }
 
 function renderReply(box, data) {
@@ -355,6 +396,9 @@ function renderReply(box, data) {
   }
   box.replaceChildren(body, list, foot);
   if (data.passed_dates?.length) body.after(renderPassed(data.passed_dates));
+  // Numbers the server could not find in the passages: the AI may have invented them.
+  if (data.unsupported_numbers?.length)
+    body.after(renderAlert(t("unsupported"), data.unsupported_numbers, t("unsupportedHelp")));
 }
 
 function renderError(box, message, detail, question) {
